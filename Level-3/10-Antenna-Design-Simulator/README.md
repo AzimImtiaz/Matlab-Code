@@ -194,7 +194,7 @@ Full output: [`results/antenna_results.txt`](results/antenna_results.txt).
 - **The pattern is easy, the impedance is difficult.** Directivity agrees with the full-wave reference within 0.04 dB. The resistance is 10 % too small at 0.47 λ and 40 % too small at 0.7 λ, because the real current differs from the assumed sine near the feed.
 - **Small antennas are inefficient, not undirective.** A dipole of 0.01 λ has D = 1.5. At 1 GHz only 31 % of the power is radiated (radius 0.0001 λ), and the reactance of thousands of ohms is even harder to match.
 - **The best broadside spacing for ten elements is 0.92 λ** with D = 16.7. At 1.0 λ grating lobes reduce it to 10.0.
-- **Scanning needs a smaller spacing.** For 30° from the axis the limit is 0.536 λ. Below −3 dB the lobe must already stay under 0.514 λ.
+- **Scanning needs a smaller spacing.** For 30° from the axis the limit is 0.536 λ. If the second lobe must stay 3 dB below the main beam, only 0.514 λ is allowed.
 - **Coupling makes equal elements unequal.** Five equal dipoles have driving resistances from 50 to 64 Ω, so equal sources do not give equal currents (0.94 to 1.10).
 - **Two antennas tilted by 45° are crossed** if they face each other and both are tilted to their own right. The calculated loss factor is 0.
 - **The patch formula is a starting point.** The stored method-of-moments run gives the resonance at 2.386 GHz, 2.6 % below the design value. The bandwidth is only about 1.5 %, so the length must be corrected after a full-wave simulation or a measurement.
