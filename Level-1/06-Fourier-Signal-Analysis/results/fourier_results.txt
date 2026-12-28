@@ -1,0 +1,38 @@
+PROJECT 06: FOURIER SERIES AND SIGNAL ANALYSIS LABORATORY
+
+--- 1. DFT of 3 sin(50 Hz) + 1.5 cos(150 Hz) + 0.5 sin(250 Hz) ---
+Amplitude at  50 Hz: 3.000000
+Amplitude at 150 Hz: 1.500000
+Amplitude at 250 Hz: 0.500000
+Largest amplitude elsewhere: 1.38e-14
+Saved figure: figures/01_time_and_frequency.png
+
+--- 2. Largest coefficient error, harmonics 0 to 50 ---
+Square               2.566e-07
+Sawtooth             1.309e-07
+Triangle             3.333e-09
+Half-wave rectified  2.618e-09
+Full-wave rectified  5.236e-09
+Square wave b(n):
+   n     Integrated      4A/(n*pi)
+   1     1.27323955     1.27323954
+   3     0.42441320     0.42441318
+   5     0.25464794     0.25464791
+   7     0.18189140     0.18189136
+   9     0.14147111     0.14147106
+Saved figure: figures/02_reconstruction.png
+
+--- 3. RMS error after N harmonics ---
+Waveform                  N = 1      N = 5     N = 25    N = 101
+Square                 0.435236   0.258736   0.124821   0.063034
+Sawtooth               0.361512   0.191686   0.089139   0.044682
+Triangle               0.069440   0.015511   0.001762   0.000227
+Half-wave rectified    0.153879   0.016198   0.001469   0.000181
+Full-wave rectified    0.307758   0.032395   0.002939   0.000362
+Square-wave peak (the wave itself is 1):
+N =   9: peak 1.182328, overshoot 9.116 % of the jump
+N =  49: peak 1.179113, overshoot 8.956 % of the jump
+N = 199: peak 1.178988, overshoot 8.949 % of the jump
+Gibbs limit: peak 1.178980, overshoot 8.949 % of the jump
+Saved figure: figures/03_error_and_gibbs.png
+Saved figure: figures/04_harmonic_spectra.png
