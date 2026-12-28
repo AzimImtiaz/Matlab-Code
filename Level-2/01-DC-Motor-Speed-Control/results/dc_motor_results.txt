@@ -34,3 +34,11 @@ Simulink block diagram (closed loop): 0.012 rad/s, 0.03 A
 Saved figures: 06_simulink_model.png, 07_simulink_motor.png
 MathWorks DC Machine (open loop):     0.00087 rad/s, 0.0024 A
 Saved figure: figures/05_cross_check.png
+
+--- 6. Braking from 1750 rpm to 17.5 rpm, kinetic energy 372 J ---
+Method                        R (ohm)  Time (ms)  Peak (A)  Supply (J)  Resistor (J)
+Dynamic                          1.80        340      36.6           0           147
+Plugging                         7.47        121      40.4         931           956
+Regenerative                     0.00        168      42.3          -8             0
+Regenerative, rated current      0.00        238      21.2        -165             0
+Saved figure: figures/08_braking.png
