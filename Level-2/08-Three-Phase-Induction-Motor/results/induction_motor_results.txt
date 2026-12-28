@@ -1,0 +1,40 @@
+LEVEL-2 PROJECT 08: THREE-PHASE INDUCTION MOTOR
+
+--- 1. Full load, slip 0.06 ---
+Speed 1692 rpm, current 24.0 A, power factor 0.895
+Losses (W): stator copper 1728, rotor copper 967, friction 300
+Output 14.86 kW, load torque 83.8 N m, efficiency 83.22 %
+Pull-out torque 115.5 N m (1.35 x full load) at slip 0.147, 1535 rpm
+Saved figure: figures/01_characteristics.png
+
+--- 2. Standard tests and recovered parameters ---
+No load: 480 V, 3.61 A, 339 W. Locked rotor at 15 Hz: 77.4 V, 24.0 A, 2711 W
+                   R1       X1       R2       X2       Xm
+True            1.000    2.000    0.600    2.000    75.00
+From tests      1.000    2.009    0.569    2.009    74.67
+
+--- 3. Starting, relative to full load ---
+Method                                Current     Torque
+Direct on line                           2.72       0.45
+Star-delta (delta-rated motor)           0.91       0.15
+Autotransformer, 65 % tap                1.15       0.19
+Rotor resistance (wound rotor)           1.81       1.35
+Star connection with a fan load reaches only 874 rpm; the change to delta there
+draws 2.57 x full-load current, against 2.72 x for direct starting
+Saved figure: figures/02_starting.png
+Saved figure: figures/03_variable_frequency.png
+
+--- 4. Variable-frequency drive ---
+f (Hz)    V const (V)  V boosted (V) Tmax const (N m)    Speed at 80 N m
+    60            480            480            115.5           1703 rpm
+    45            360            374            106.7           1257 rpm
+    30            240            269             91.7            817 rpm
+    15            120            164             61.5            389 rpm
+     5             40             88             24.0            124 rpm
+
+--- 5. Direct start without load, 80 N m applied at 0.6 s ---
+Peak current 122 A (3.6 x full-load peak), peak torque 134 N m
+Heat in the rotor during the start 2313 J, kinetic energy 2199 J
+Final speed 1702.72 rpm, equivalent circuit 1702.72 rpm
+Largest difference from the MathWorks machine: 0.000 rad/s, 0.00 A, 0.00 N m
+Saved figure: figures/04_transient.png
