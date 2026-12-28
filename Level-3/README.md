@@ -33,6 +33,6 @@ The projects were developed and tested in MATLAB R2024b. Most of them need no to
 ## Limits of this collection
 
 - All results are simulations. Nothing has been compared with laboratory measurements.
-- Most signals are synthetic. The only real recording is an annotated ECG (MIT-BIH record 200) in Project 06.
+- Most signals are synthetic. The only real recordings are an annotated ECG (MIT-BIH record 200) and a music clip (`handel.mat`), both in Project 06.
 - The models are for education. The Limitations section of each README lists what is left out.
 - EEE 367 (Electronic Communication) has no Level-3 project. AM systems are covered in [Level-2 Project 06](../Level-2/06-AM-Communication-System).
