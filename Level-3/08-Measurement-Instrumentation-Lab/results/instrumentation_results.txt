@@ -1,0 +1,90 @@
+LEVEL-3 PROJECT 08: MEASUREMENT AND INSTRUMENTATION LABORATORY
+
+--- 1. Temperature sensors ---
+Pt100 at 100 degC: 138.5055 ohm (IEC 60751: 138.5055)
+Type K at 100, 500, 1000 degC: 4.096 20.644 41.276 mV (NIST: 4.096 20.644 41.276)
+Hot junction 500 degC, terminals 25 degC: 476.5 degC without, 500.0 degC with cold-junction correction
+Largest linearity error 0-500 degC: type K 4.3 K at 287 degC, Pt100 10.0 K
+Saved figure: figures/01_temperature_sensors.png
+
+--- 2. Strain gauge bridges (5 V, k = 2.1, 1000 microstrain) ---
+1 active gauge(s): 2.6222 mV, linear formula 2.6250 mV, output from heating 0.2 %: 2.4975 mV
+2 active gauge(s): 5.2500 mV, linear formula 5.2500 mV, output from heating 0.2 %: 0.0000 mV
+4 active gauge(s): 10.5000 mV, linear formula 10.5000 mV, output from heating 0.2 %: 0.0000 mV
+Quarter bridge, two leads of 0.5 ohm: zero shift 3.57 mV = 1359 microstrain
+Saved figure: figures/02_mechanical_sensors.png
+Ultrasonic distance 1000 mm at 20 degC, air really at 0 / 40 degC but 20 assumed: errors 36.0 / -32.5 mm
+
+--- 3. Voltmeter loading, 10 V, two equal resistors ---
+R = 100 kohm: 4.000 V instead of 5.000 V (-20.0 %) with Rm = 0.2 Mohm
+R = 100 kohm: 4.975 V instead of 5.000 V (-0.5 %) with Rm = 10.0 Mohm
+Waveform                  RMS     form    crest      average meter
+sine                   0.7071   1.1107    1.414             0.0 %
+square                 1.0000   1.0000    1.000            11.1 %
+triangle               0.5774   1.1547    1.732            -3.8 %
+dimmer, 90 degrees     0.5000   1.5708    2.000           -29.3 %
+pulse, 10 %            0.3162   3.1623    3.162           -64.9 %
+Saved figure: figures/03_meters.png
+
+--- 4. Power, energy, CT and PT ---
+Distorted load: P = 995.93 W (theory 995.93), S = 1238.59 VA (theory 1238.59), pf = 0.8041, energy in 1 h 0.9959 kWh
+CT 200/5 A at 15 VA: ratio error -0.60 %, phase 12.7 min.  PT 11000/110 V: -0.35 %, -3.4 min
+  power error at pf 1.0 lagging: -0.94 %
+  power error at pf 0.8 lagging: -0.60 %
+  power error at pf 0.5 lagging: -0.14 %
+  power error at pf 0.1 lagging: 3.68 %
+Saved figure: figures/04_power_transformers.png
+
+--- 5. Digital oscilloscope ---
+1 MHz sine at 20.00 MS/s: displayed frequency 1.0000 MHz
+1 MHz sine at  2.50 MS/s: displayed frequency 1.0000 MHz
+1 MHz sine at  0.90 MS/s: displayed frequency 0.1000 MHz
+100 MHz scope: 1 ns edge shown as 3.73 ns, rule sqrt(t^2 + (0.35/B)^2) = 3.64 ns; largest deviation of the rule 7 %
+Saved figure: figures/05_oscilloscope.png
+
+--- 6. Amplifier and sample-and-hold ---
+Gain 99.9, resistor mismatch 1.00 %: CMRR 86.1 dB
+Gain 99.6, resistor mismatch 0.10 %: CMRR 106.0 dB
+Gain 99.6, resistor mismatch 0.01 %: CMRR 126.0 dB
+Jitter 1 ns at 1 MHz: SNR 44.0 dB, theory 44.0 dB
+Track time 2 us, RC = 0.1 us: error after a 5 V step 0.000 mV
+Track time 2 us, RC = 0.3 us: error after a 5 V step 6.924 mV
+Droop 100 V/s during 10 us: 1.00 mV = 0.82 LSB of a 12-bit, 5 V converter
+Saved figure: figures/06_signal_conditioning.png
+
+--- 7. R-2R DAC, SAR ADC, dual-slope ADC ---
+Tolerance     max |DNL|  max |INL|    monotonic       ENOB
+     0.0 %        0.000      0.000          yes       7.94
+     0.1 %        0.232      0.133          yes       7.91
+     1.0 %        2.318      1.327           no       6.70
+SAR conversion of 3.2 V: code 164, tried 2.490  3.740  3.115  3.428  3.271  3.193  3.232  3.213 V
+2 V with 100 mV of 50 Hz: SAR readings 1.899 to 2.100 V, dual-slope 2.0000 to 2.0000 V
+Saved figure: figures/07_converters.png
+
+--- 8. Pressure sensor 0-10 bar: static errors and calibration ---
+Hysteresis 0.48 % FS, repeatability (1 s) 0.127 % FS
+Evaluation             largest error (bar)
+nominal sensitivity                0.2652
+calibration, order 1               0.0576   (independent run, s = 0.0289 bar, u at mid-range 0.0028 bar)
+calibration, order 2               0.0352   (independent run, s = 0.0207 bar, u at mid-range 0.0030 bar)
+Saved figure: figures/08_calibration.png
+
+--- 9. Uncertainty of a DC power measurement P = V Vs / Rs ---
+Quantity                          value            u   contribution      share
+voltage V                        24.012       0.0166       0.0835 W     35.6 %
+shunt voltage Vs                0.05024      3.5e-05       0.0840 W     36.0 %
+shunt Rs                       0.010003     5.77e-06       0.0696 W     24.7 %
+repeatability (relative)              1      0.00022       0.0265 W      3.6 %
+GUM:         P = 120.600 W, uc = 0.1399 W, k = 1.960 (6964 degrees of freedom), U = 0.274 W
+Monte Carlo: P = 120.600 W, u  = 0.1398 W, 95 % interval +-0.271 W (400000 trials)
+
+--- 10. Virtual Pt100 instrument at 100 degC, 200 readings ---
+Settings                           mean error  std deviation
+2 wires, 1 sample, 12 bits            1.951 K        2.998 K
+4 wires, 1 sample, 12 bits           -0.158 K        3.000 K
+4 wires, 20 samples, 12 bits          0.254 K        0.075 K
+4 wires, 20 samples, 8 bits           0.069 K        0.167 K
+4 wires, 100 samples, 16 bits         0.255 K        0.033 K
+Calibration at 4 points: largest error 0.335 K before, 0.013 K after
+Saved figure: figures/09_virtual_instrument.png
+Saved figure: figures/10_app.png (screenshot of measurementApp)
