@@ -1,0 +1,9 @@
+# Level-2 (Second-Year) projects
+
+MATLAB and Simulink projects based on the Level-2 Term-I and Term-II EEE syllabus. Each project derives its equations, implements them in MATLAB, and checks the result against an independent answer.
+
+| # | Project | Course | Main methods |
+|---|---|---|---|
+| 01 | [DC Motor Modelling and Speed Control](01-DC-Motor-Speed-Control) | EEE 233 | State equations, starter design, cascaded PI control, Simulink |
+
+Each project has a README, code in `src/`, automated tests in `tests/`, and generated output in `figures/` and `results/`. The plotting and logging helpers are shared with Level-1 (`Level-1/common`).

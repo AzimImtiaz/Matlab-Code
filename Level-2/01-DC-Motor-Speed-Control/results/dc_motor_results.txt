@@ -1,0 +1,36 @@
+LEVEL-2 PROJECT 01: DC MOTOR MODELLING AND SPEED CONTROL
+
+--- 1. Rated point: 240 V, rated torque 20.35 N m ---
+K = 1.0117 V s/rad, Ia = 21.16 A, Ea = 185.4 V
+Speed 1750.0 rpm (nameplate 1750), shaft power 3728 W (nameplate 3728)
+Losses: armature copper 1155 W, field 320 W, friction 194 W
+Efficiency 69.1 % including the field
+
+--- 2. Speed control methods at rated torque ---
+1000 rpm by armature voltage: 160.0 V, efficiency 58.1 %
+1000 rpm by added resistance: 3.83 ohm, efficiency 39.9 %, 1675 W in the resistor
+80 % field: 2023 rpm, but Ia rises to 26.5 A (125 % of rated)
+Saved figure: figures/01_torque_speed.png
+
+--- 3. Starting against rated torque ---
+Locked-rotor current V/Ra = 93.0 A (4.4 x rated)
+Direct on line: simulated peak 76.0 A (3.6 x rated)
+Starter: 2 sections, 1.85 + 1.25 ohm, I1 = 42.3 A, I2 = 28.5 A
+Sections cut out at 0.133 and 0.222 s, simulated peak 40.2 A (1.9 x rated)
+Saved figure: figures/02_starting.png
+
+--- 4. Cascaded PI control ---
+Current loop: Kp = 17.59 V/A, Ki = 1622 V/(A s)
+Speed loop:   Kp = 2.751 A s/rad, Ki = 69.1 A/rad, set-point weight 0.724
+Phase margin 67.4 deg at 126 rad/s
+0 to 1000 rpm: overshoot 0.00 %
+Peak current 42.3 A (limit 42.3 A), peak voltage 300 V (DC link 300 V)
+Rated load step: dip 57 rpm, back within 1 % after 59 ms
+Saved figure: figures/03_closed_loop.png
+Saved figure: figures/04_speed_loop_bode.png
+
+--- 5. Largest difference from ode45 over the whole run ---
+Simulink block diagram (closed loop): 0.012 rad/s, 0.03 A
+Saved figures: 06_simulink_model.png, 07_simulink_motor.png
+MathWorks DC Machine (open loop):     0.00087 rad/s, 0.0024 A
+Saved figure: figures/05_cross_check.png

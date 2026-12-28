@@ -28,16 +28,26 @@ The main collection is a set of ten **First-Year (Level-1)** projects. Each one 
 
 Each project folder contains a README with the theory and derivations, the source code in `src/`, automated tests in `tests/`, and generated output in `figures/` and `results/`.
 
+## Level-2 projects
+
+The [Second-Year (Level-2) collection](Level-2) is in progress.
+
+| # | Project | Course | Main methods |
+|---|---|---|---|
+| 01 | [DC Motor Modelling and Speed Control](Level-2/01-DC-Motor-Speed-Control) | EEE 233 | State equations, starter design, cascaded PI control, Simulink |
+
 ## Running the projects
 
-You need MATLAB. The projects were developed and tested in **R2024b**. They use no toolboxes; Simulink is needed only for one cross-check in Project 02.
+You need MATLAB. The projects were developed and tested in **R2024b**. The Level-1 projects use no toolboxes; Simulink is needed only for one cross-check in Project 02. Each Level-2 README lists what that project needs.
 
 ```matlab
 % clone or download the repository, then open its folder in MATLAB
 runAllProjects        % regenerate every figure and result
 runAllProjects(2)     % run one project
-runAllTests           % run all 99 automated tests
+runAllTests           % run all 99 Level-1 tests
 runAllTests([1 4])    % test selected projects
+runAllProjects([], 2) % run every Level-2 project
+runAllTests([], 2)    % test every Level-2 project
 ```
 
 You can also open any `src/main_*.m` file and press Run.
@@ -82,6 +92,7 @@ Matlab-Code/
 │   │   ├── README.md
 │   │   ├── src/  tests/  figures/  results/
 │   └── ... 10-Engineering-Data-Analysis/
+├── Level-2/                    same layout, uses Level-1/common
 └── earlier scripts (*.m)
 ```
 
