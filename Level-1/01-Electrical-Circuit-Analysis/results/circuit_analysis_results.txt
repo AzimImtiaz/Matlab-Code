@@ -1,0 +1,60 @@
+PROJECT 01: ELECTRICAL CIRCUIT ANALYSIS SOLVER
+
+--- 1. Ohm's law and resistor networks ---
+12 V across 4 ohm: I = 3.0000 A
+Series   10, 20, 30 ohm: Req = 60.0000 ohm
+Parallel 10, 20, 30 ohm: Req = 5.4545 ohm (exact 60/11 = 5.4545)
+12 V divider over 10, 20, 30 ohm: [2 4 6] V
+11 A divider over 10, 20, 30 ohm: [6 3 2] A
+
+--- 2. Circuit A: mesh and nodal analysis ---
+Mesh resistance matrix:
+    30   -20
+   -20    40
+
+Mesh currents: I1 = 2.5000 A, I2 = 1.2500 A
+KVL residuals: 0.00e+00 V, 7.11e-15 V
+Node voltages: V1 = 50.0000 V, V2 = 25.0000 V, V3 = 18.7500 V
+KCL residuals: 0.00e+00 A, -4.44e-16 A, -2.22e-16 A
+Largest mesh/nodal current difference: 4.44e-16 A
+
+--- 3. Circuit B: nodal analysis with three sources ---
+System matrix A (3 node equations, then 2 source equations):
+    0.2500   -0.2500         0    1.0000         0
+   -0.2500    0.7500   -0.3333         0         0
+         0   -0.3333    0.3333         0    1.0000
+    1.0000         0         0         0         0
+         0         0    1.0000         0         0
+
+Node 2: computed 8.000000 V, hand calculation 8.000000 V
+Elem   Voltage (V)  Current (A)   Absorbed (W)
+V1         12.0000      -1.0000       -12.0000
+V2          6.0000       0.6667         4.0000
+I1         -8.0000       1.0000        -8.0000
+R1          4.0000       1.0000         4.0000
+R2         -2.0000      -0.6667         1.3333
+RL          8.0000       1.3333        10.6667
+Power balance (sum of absorbed power): 5.33e-15 W
+Largest KCL residual: 1.55e-15 A
+
+--- 4. Superposition at node 2 of Circuit B ---
+V1 alone: 4.0000 V
+V2 alone: 2.6667 V
+I1 alone: 1.3333 V
+Sum: 8.0000 V, direct solution: 8.0000 V
+
+--- 5. Thevenin and Norton equivalents seen by RL ---
+Vth = 10.2857 V (hand 72/7 = 10.2857)
+Rth = 1.7143 ohm (hand 4||3 = 1.7143)
+In  = 6.0000 A (hand 12/4 + 6/3 + 1 = 6)
+Vth - In*Rth = 0.00e+00 V
+Voltage on 6 ohm load from equivalent: 8.0000 V
+
+--- 6. Maximum power transfer ---
+Sweep:   Pmax = 15.4286 W at RL = 1.7143 ohm
+Theory:  Pmax = 15.4286 W at RL = Rth = 1.7143 ohm
+Efficiency at maximum power: 50.00 %
+Saved figure: figures/01_mesh_vs_nodal.png
+Saved figure: figures/02_superposition.png
+Saved figure: figures/03_maximum_power_transfer.png
+Saved figure: figures/04_thevenin_line.png

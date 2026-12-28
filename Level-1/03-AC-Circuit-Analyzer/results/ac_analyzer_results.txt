@@ -1,0 +1,37 @@
+PROJECT 03: AC CIRCUIT AND POWER FACTOR ANALYZER
+
+--- 1. Series RLC: 230 V RMS, 50 Hz, R = 30 ohm, L = 0.2 H, C = 100 uF ---
+XL = 62.8319 ohm, XC = 31.8310 ohm
+Z = 30.0000 +31.0009j ohm = 43.1399 ohm at 45.940 deg
+I = 5.3315 A RMS at -45.940 deg
+Peak voltage 325.269 V, RMS from samples 230.000 V
+P = 852.743 W, Q = 881.192 var, S = 1226.242 VA, pf = 0.6954 lagging
+Check: I^2*R = 852.743 W, average of v(t)*i(t) = 852.743 W
+|VR| = 159.945 V, |VL| = 334.987 V, |VC| = 169.707 V, phasor sum = 230.000 V
+Saved figure: figures/01_waveforms_and_power.png
+Saved figure: figures/02_phasor_diagrams.png
+
+--- 2. Parallel RLC: R = 100 ohm, L = 0.2 H, C = 20 uF ---
+Z = 72.0224 ohm at 43.927 deg
+|IR| = 2.3000 A, |IL| = 3.6606 A, |IC| = 1.4451 A
+Total current = 3.1935 A from Z, 3.1935 A from KCL
+P = 529.000 W, Q = 509.549 var, pf = 0.7202 lagging
+
+--- 3. Resonance: L = 10 mH, C = 1 uF ---
+Case                      f0 (Hz)        Q    f1 (Hz)    f2 (Hz)    BW (Hz)
+Series, formula          1591.549   10.000   1513.960   1673.115    159.155
+Series, from curve       1591.548   10.000   1513.960   1673.115    159.155
+Parallel, formula        1591.549   10.000   1513.960   1673.115    159.155
+Parallel, from curve     1591.548   10.000   1513.960   1673.115    159.155
+Saved figure: figures/03_resonance.png
+
+--- 4. Existing 64 kHz filters in this repository ---
+Band-pass: f0 = 64.000 kHz, BW = 401.02 Hz
+Band-stop: f0 = 64.000 kHz, BW = 800.15 Hz
+
+--- 5. Correcting 2 kW from pf 0.70 to 0.95 lagging ---
+Qc = 1383.040 var, C = 83.220 uF
+Supply current: 12.4224 A before, 9.1533 A after (26.32 % lower)
+Recomputed from phasors: P = 2000.000 W, pf = 0.9500 lagging
+Line loss falls by 45.71 % (loss is proportional to I^2)
+Saved figure: figures/04_power_factor.png
