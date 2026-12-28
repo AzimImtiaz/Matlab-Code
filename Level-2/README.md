@@ -12,5 +12,6 @@ MATLAB and Simulink projects based on the Level-2 Term-I and Term-II EEE syllabu
 | 06 | [AM Communication System with Noise](06-AM-Communication-System) | EEE 237 | AM, DSB, SSB, coherent and envelope detection, diode detector design, output SNR, threshold |
 | 07 | [Electrostatic Field Solver](07-Electrostatic-Field-Solver) | EEE 241 | Laplace and Poisson equations, finite volumes, SOR, capacitance, fringing field, method of moments |
 | 08 | [Three-Phase Induction Motor](08-Three-Phase-Induction-Motor) | EEE 243 | Equivalent circuit, pull-out torque, standard tests, starting, V/f control, two-axis transient |
+| 09 | [Synchronous Machine](09-Synchronous-Machine) | EEE 243 | Open- and short-circuit tests, EMF, MMF and Potier regulation, V-curves, two-axis theory, equal-area criterion |
 
 Each project has a README, code in `src/`, automated tests in `tests/`, and generated output in `figures/` and `results/`. The plotting and logging helpers are shared with Level-1 (`Level-1/common`).

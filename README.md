@@ -42,6 +42,7 @@ The [Second-Year (Level-2) collection](Level-2) is in progress.
 | 06 | [AM Communication System with Noise](Level-2/06-AM-Communication-System) | EEE 237 | AM, DSB, SSB, coherent and envelope detection, diode detector design, output SNR, threshold |
 | 07 | [Electrostatic Field Solver](Level-2/07-Electrostatic-Field-Solver) | EEE 241 | Laplace and Poisson equations, finite volumes, SOR, capacitance, fringing field, method of moments |
 | 08 | [Three-Phase Induction Motor](Level-2/08-Three-Phase-Induction-Motor) | EEE 243 | Equivalent circuit, pull-out torque, standard tests, starting, V/f control, two-axis transient |
+| 09 | [Synchronous Machine](Level-2/09-Synchronous-Machine) | EEE 243 | Open- and short-circuit tests, EMF, MMF and Potier regulation, V-curves, two-axis theory, equal-area criterion |
 
 ## Running the projects
 
