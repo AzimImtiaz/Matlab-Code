@@ -39,6 +39,7 @@ The [Second-Year (Level-2) collection](Level-2) is in progress.
 | 03 | [DC Generator Characteristics](Level-2/03-DC-Generator-Characteristics) | EEE 233 | Self-excitation, critical resistance and speed, armature reaction, compounding, Simulink |
 | 04 | [Diode Circuits and Zener-Regulated Supply](Level-2/04-Diode-Circuits) | EEE 235 | Exact diode solution, rectifiers, reservoir capacitor, Zener design, clipper, clamper, LTspice check |
 | 05 | [Signals and Systems: Convolution to Sampling](Level-2/05-Signals-and-Systems) | EEE 237 | LTI tests, convolution, Laplace, frequency response, aliasing, sampling-rate design, reconstruction |
+| 06 | [AM Communication System with Noise](Level-2/06-AM-Communication-System) | EEE 237 | AM, DSB, SSB, coherent and envelope detection, diode detector design, output SNR, threshold |
 
 ## Running the projects
 

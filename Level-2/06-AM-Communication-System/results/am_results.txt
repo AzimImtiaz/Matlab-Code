@@ -1,0 +1,29 @@
+LEVEL-2 PROJECT 06: AM COMMUNICATION SYSTEM
+
+--- 1. Carrier 20 kHz, message band 3.4 kHz ---
+Type    Bandwidth (kHz)    Total power     Sideband power (%)
+AM                  6.8          0.562                   11.0
+DSB                 6.8          0.097                  100.0
+SSB                 3.4          0.193                  100.0
+Saved figure: figures/01_modulation.png
+
+--- 2. Diode detector, 1000 Hz tone ---
+Clipping limit RC = 119 us, carrier period 2.2 us
+Smallest error 1.2 % at RC = 119 us (1.00 x limit)
+For the full 3.4 kHz band the limit is 35 us
+Saved figure: figures/02_diode_detector.png
+
+--- 3. Output power with a carrier phase error ---
+Phase (deg)          0      15      30      45      60      75      90
+DSB (%)          100.0    93.3    75.0    50.0    25.0     6.7     0.0
+SSB (%)          100.0   100.0   100.0   100.0   100.0   100.0   100.0
+
+--- 4. Output SNR (dB) at equal received power ---
+S/(N0 W) (dB)          0       5      10      20      30
+DSB, coherent        0.0     4.8     9.9    20.0    30.0
+SSB, coherent       -0.0     5.0     9.9    20.2    29.9
+AM, coherent        -9.6    -4.3     0.5    10.4    20.3
+AM, envelope       -12.5    -5.4     0.0    10.5    20.3
+Theory: DSB and SSB equal S/(N0 W); AM is 9.6 dB lower
+Envelope detector loses more than 1 dB below about 5.0 dB
+Saved figure: figures/03_noise.png
