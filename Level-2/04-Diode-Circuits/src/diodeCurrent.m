@@ -4,5 +4,5 @@ function i = diodeCurrent(p, v, R, m)
 %   w = (i + Is)*R/(m*n*Vt) it becomes  w + log(w) = z.
 a = m*p.n*p.Vt;
 z = (v + p.Is*R)/a + log(p.Is*R/a);
-i = wrightOmega(z)*a/R - p.Is;
+i = solveOmega(z)*a/R - p.Is;
 end
