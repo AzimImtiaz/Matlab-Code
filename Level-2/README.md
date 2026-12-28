@@ -10,5 +10,6 @@ MATLAB and Simulink projects based on the Level-2 Term-I and Term-II EEE syllabu
 | 04 | [Diode Circuits and Zener-Regulated Supply](04-Diode-Circuits) | EEE 235 | Exact diode solution, rectifiers, reservoir capacitor, Zener design, clipper, clamper, LTspice check |
 | 05 | [Signals and Systems: Convolution to Sampling](05-Signals-and-Systems) | EEE 237 | LTI tests, convolution, Laplace, frequency response, aliasing, sampling-rate design, reconstruction |
 | 06 | [AM Communication System with Noise](06-AM-Communication-System) | EEE 237 | AM, DSB, SSB, coherent and envelope detection, diode detector design, output SNR, threshold |
+| 07 | [Electrostatic Field Solver](07-Electrostatic-Field-Solver) | EEE 241 | Laplace and Poisson equations, finite volumes, SOR, capacitance, fringing field, method of moments |
 
 Each project has a README, code in `src/`, automated tests in `tests/`, and generated output in `figures/` and `results/`. The plotting and logging helpers are shared with Level-1 (`Level-1/common`).
