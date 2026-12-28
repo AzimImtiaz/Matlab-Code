@@ -37,7 +37,7 @@ All three methods step forward using the slope $f(t, y)$. They differ in how man
 x_1' = x_2, \qquad x_2' = 10 - 2x_2 - 5x_1
 ```
 
-**Stability.** Applying a method to $y' = \lambda y$ gives $y_{n+1} = g(\lambda h)\,y_n$, where
+**Stability.** Applying a method to $y' = \lambda y$ gives $`y_{n+1} = g(\lambda h)\,y_n`$, where
 
 ```math
 g_{Euler} = 1 + z, \quad g_{Heun} = 1 + z + \frac{z^2}{2}, \quad
