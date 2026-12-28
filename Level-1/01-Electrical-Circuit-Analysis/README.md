@@ -52,7 +52,7 @@ P_L = \frac{V_{th}^2 R_L}{(R_{th}+R_L)^2}, \qquad
 ## Governing equations
 
 - Nodal: $\mathbf{A}\mathbf{x} = \mathbf{z}$, where $\mathbf{x}$ holds node voltages and voltage-source currents.
-- Mesh: $\mathbf{R}\,\mathbf{I} = \mathbf{E}$, with self resistances on the diagonal and minus the shared resistances off it.
+- Mesh: $`\mathbf{R}\,\mathbf{I} = \mathbf{E}`$, with self resistances on the diagonal and minus the shared resistances off it.
 
 ## Assumptions and parameter selection
 

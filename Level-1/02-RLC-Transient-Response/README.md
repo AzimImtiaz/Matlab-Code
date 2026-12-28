@@ -23,7 +23,7 @@ A capacitor voltage and an inductor current cannot change instantly, because tha
 
 ## Mathematical derivations
 
-**RC circuit.** KVL with $i = C\,dv_C/dt$ gives a first-order equation with this solution:
+**RC circuit.** KVL with $`i = C\,dv_C/dt`$ gives a first-order equation with this solution:
 
 ```math
 RC\frac{dv_C}{dt} + v_C = V_s \;\Rightarrow\; v_C = V_s + (V_0 - V_s)e^{-t/\tau}, \quad \tau = RC
@@ -31,7 +31,7 @@ RC\frac{dv_C}{dt} + v_C = V_s \;\Rightarrow\; v_C = V_s + (V_0 - V_s)e^{-t/\tau}
 
 **RL circuit.** In the same way, $i = V_s/R + (I_0 - V_s/R)e^{-t/\tau}$ with $\tau = L/R$.
 
-**Series RLC.** KVL is $L\,di/dt + Ri + v_C = V_s$. Substituting $i = C\,dv_C/dt$ and dividing by $LC$:
+**Series RLC.** KVL is $`L\,di/dt + Ri + v_C = V_s`$. Substituting $`i = C\,dv_C/dt`$ and dividing by $LC$:
 
 ```math
 \frac{d^2v_C}{dt^2} + 2\alpha\frac{dv_C}{dt} + \omega_0^2 v_C = \omega_0^2 V_s,

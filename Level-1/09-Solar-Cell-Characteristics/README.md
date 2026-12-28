@@ -47,7 +47,7 @@ I = I_{ph} - I_0\left(e^{(V+IR_s)/a} - 1\right) - \frac{V+IR_s}{R_{sh}}
 I_0 = \frac{I_{ph} - V_{oc}/R_{sh}}{e^{V_{oc}/a} - 1}
 ```
 
-**Maximum power.** $dP/dV = I + V\,dI/dV = 0$, so $dI/dV = -I/V$ at the peak.
+**Maximum power.** $`dP/dV = I + V\,dI/dV = 0`$, so $dI/dV = -I/V$ at the peak.
 
 **Open-circuit voltage.** Ignoring $R_{sh}$, $V_{oc} \approx a\ln(I_{ph}/I_0)$, so it changes only logarithmically with irradiance.
 

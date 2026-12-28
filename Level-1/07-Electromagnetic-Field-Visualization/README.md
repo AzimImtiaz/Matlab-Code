@@ -25,7 +25,7 @@ The electric field points from positive to negative charge and is perpendicular 
 
 **Long wire.** By symmetry, $B$ is constant on a circle of radius $r$ round the wire. Ampere's law then gives $B\cdot2\pi r = \mu_0I$, so $B = \mu_0I/2\pi r$.
 
-**Solenoid axis.** A circular loop of radius $a$ produces $\mu_0Ia^2/2(a^2+s^2)^{3/2}$ on its axis at distance $s$. Adding $n\,ds$ loops along a coil of length $\ell$:
+**Solenoid axis.** A circular loop of radius $a$ produces $\mu_0Ia^2/2(a^2+s^2)^{3/2}$ on its axis at distance $s$. Adding $`n\,ds`$ loops along a coil of length $\ell$:
 
 ```math
 B_z = \frac{\mu_0nI}{2}\left[\frac{z+\ell/2}{\sqrt{(z+\ell/2)^2+a^2}} - \frac{z-\ell/2}{\sqrt{(z-\ell/2)^2+a^2}}\right]

@@ -44,7 +44,7 @@ With a perfect neutral ($Z_n = 0$) this is zero. Without a neutral, $1/Z_n = 0$.
 
 **Star against delta.** Each delta impedance sees $\sqrt3$ times the voltage of a star impedance. Power depends on voltage squared, so delta takes three times the power.
 
-**Two-wattmeter method.** Since $I_b = -I_a - I_c$ in a three-wire system, the total power reduces to $P = \mathrm{Re}(V_{ab}I_a^*) + \mathrm{Re}(V_{cb}I_c^*)$.
+**Two-wattmeter method.** Since $I_b = -I_a - I_c$ in a three-wire system, the total power reduces to $`P = \mathrm{Re}(V_{ab}I_a^*) + \mathrm{Re}(V_{cb}I_c^*)`$.
 
 ## Governing equations
 
