@@ -1,0 +1,37 @@
+LEVEL-2 PROJECT 02: SINGLE-PHASE TRANSFORMER
+
+--- 1. Equivalent circuit, 50 kVA, 2400:240 V, referred to the HV side ---
+                                    ohm   per unit
+Series resistance Req             1.426    0.01238
+Series reactance Xeq              1.814    0.01575
+Core-loss resistance Rc       3.097e+04      268.8
+Magnetising reactance Xm           4482      38.91
+Tests repeated on the full circuit: OC 5.409 A, 186.1 W (read 5.41 A, 186 W)
+                                    SC 47.99 V, 616.9 W (read 48 V, 617 W)
+
+--- 2. Full-load voltage regulation ---
+Power factor      Exact (%)    Approx. (%)
+0.8 lagging           1.936          1.937
+unity                 1.250          1.250
+0.8 leading           0.065          0.065
+Highest at power factor 0.618 lagging, zero at 0.780 leading
+Saved figure: figures/01_regulation.png
+
+--- 3. Losses and efficiency ---
+Full load, 0.8 lagging: core 189.6 W, copper 630.7 W
+Efficiency 97.990 % (exact), 98.027 % (approximate)
+Highest at 54.8 % load, where copper loss = core loss = 186 W: 98.661 % at unity pf
+Saved figure: figures/02_efficiency.png
+
+--- 4. Inrush current (assumed core saturation, see README) ---
+Closed at voltage zero, 0.5 pu residual flux: peak flux 2.44 pu, peak 115 A
+That is 3.9 x rated peak current; lossless hand calculation gives 118 A
+Closed at voltage peak, no residual flux: 0.77 A
+First cycle: DC 70 %, 2nd harmonic 28 %, 3rd 8 % of the fundamental
+Saved figure: figures/03_inrush.png
+Saved figure: figures/04_closing_angle.png
+
+--- 5. MathWorks Saturable Transformer block ---
+Largest inrush difference: 0.38 A on a 115 A peak (0.33 %)
+Saved figure: figures/05_cross_check.png
+Saved figure: figures/06_simulink_model.png
