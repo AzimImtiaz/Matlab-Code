@@ -1,0 +1,36 @@
+LEVEL-2 PROJECT 07: ELECTROSTATIC FIELD SOLVER
+
+--- 1. Square trough, lid at 100 V ---
+    Grid   V(0.5, 0.25)        Error (V)
+   8^2         9.62734         8.59e-02
+  16^2         9.56425         2.28e-02
+  32^2         9.54721         5.80e-03
+  64^2         9.54287         1.46e-03
+ 128^2         9.54178         3.64e-04
+ 256^2         9.54150         9.11e-05
+Series solution 9.54141 V; error falls 4.00 times when h is halved
+Saved figure: figures/01_trough.png
+
+--- 2. Relaxation on a 64^2 grid, tolerance 1e-06 V ---
+Gauss-Seidel: 4768 sweeps. SOR with the optimum factor 1.906: 190 sweeps
+
+--- 3. Coaxial cable, a = 1 mm, b = 4 mm, er = 2.3, 1000 V ---
+Capacitance 91.89 pF/m, theory 92.30 pF/m (-0.44 %)
+Field at the inner conductor 721 kV/m, 4.0 times the field at the shield
+For fixed b and V the field there is lowest at a = b/e = 1.47 mm: 680 kV/m
+Saved figure: figures/02_coaxial_cable.png
+
+--- 4. Plate capacitor, 10 mm wide, air ---
+     w/d  Grid (pF/m)   Moments (pF/m)       e0*w/d  Extra (%)
+      10       104.36           103.43        88.54         17
+       5        58.44            57.47        44.27         30
+     2.5        34.38            33.78        22.14         53
+    1.25        21.81            21.35        11.07         93
+   0.625        15.16            14.64         5.53        165
+Saved figure: figures/03_plate_capacitor.png
+
+--- 5. Uniform space charge between plates 10 mm apart, 100 V ---
+rho =   0.0 uC/m^3: highest potential 100.0 V, largest error 1.8e-11 V
+rho =  17.7 uC/m^3: highest potential 100.0 V, largest error 2.6e-11 V
+rho =  70.8 uC/m^3: highest potential 156.2 V, largest error 4.8e-11 V
+Saved figure: figures/04_space_charge.png
