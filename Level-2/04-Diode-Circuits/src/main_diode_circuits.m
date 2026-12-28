@@ -31,8 +31,10 @@ fprintf('\n--- 2. Bridge with reservoir capacitor, 50 mA load ---\n');
 fprintf('%10s %12s %14s %14s %12s\n', 'C (uF)', 'Ripple (V)', 'I/(2fC) (V)', 'Peak diode (A)', 'Surge (A)');
 Cs = [100 220 470 1000 2200]*1e-6;  I = 0.05;
 out = zeros(numel(Cs), 4);
+% Constant current above 1 V, proportional to voltage below it
+loadCurrent = @(v) I*min(max(v, 0), 1);
 for k = 1:numel(Cs)
-    r = simulateFilter(p, Cs(k), @(v) I*(v > 0), 0.3);
+    r = simulateFilter(p, Cs(k), loadCurrent, 0.3);
     out(k,:) = [r.vMax - r.vMin, I/(2*p.f*Cs(k)), r.iPeak, r.iSurge];
     fprintf('%10.0f %12.3f %14.3f %14.2f %12.1f\n', 1e6*Cs(k), out(k,:));
 end
@@ -40,14 +42,14 @@ fig = newFigure('Filter', [1100 420]);
 tiledlayout(fig, 1, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
 nexttile;
 for k = [1 3 5]
-    r = simulateFilter(p, Cs(k), @(v) I*(v > 0), 0.1);
+    r = simulateFilter(p, Cs(k), loadCurrent, 0.1);
     plot(1e3*r.t, r.v);
 end
 xlabel('Time (ms)'); ylabel('Capacitor voltage (V)'); title('Start-up and ripple'); ylim([0 18]);
 legend(compose('%d \\muF', round(1e6*Cs([1 3 5]))), 'Location', 'southeast', 'Box', 'off');
 nexttile;
 loglog(1e6*Cs, out(:,1), '-o', 1e6*Cs, out(:,2), '--', 'MarkerFaceColor', hue(1,:));
-set(gca, 'XScale', 'log', 'YScale', 'log', 'XTick', round(1e6*Cs)); xlim([90 2500]);
+set(gca, 'XScale', 'log', 'YScale', 'log', 'XTick', round(1e6*Cs), 'YTick', [0.2 0.5 1 2 5]); ylim([0.15 6]); xlim([90 2500]);
 xlabel('Capacitance (\muF)'); ylabel('Peak-to-peak ripple (V)'); title('Ripple and the hand formula');
 legend('Simulated', 'I/(2fC)', 'Box', 'off');
 exportFigure(fig, root, '02_reservoir_capacitor.png');
@@ -55,7 +57,7 @@ exportFigure(fig, root, '02_reservoir_capacitor.png');
 %% 3. Zener-regulated supply, mains -10 % to +10 %
 low = p;   low.Vm = 0.9*p.Vm;
 high = p;  high.Vm = 1.1*p.Vm;
-rLow = simulateFilter(low, p.C, @(v) (p.ILmax + p.IzMin)*(v > 0), 0.3);
+rLow = simulateFilter(low, p.C, @(v) (p.ILmax + p.IzMin)*min(max(v, 0), 1), 0.3);
 rHigh = simulateFilter(high, p.C, @(v) v/1e5, 0.3);
 s = designRegulator(p, rLow.vMin, rHigh.vMax);
 RLmin = 5/p.ILmax;

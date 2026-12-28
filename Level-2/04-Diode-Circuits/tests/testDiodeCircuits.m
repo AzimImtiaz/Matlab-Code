@@ -10,11 +10,12 @@ t.TestData.p = circuitData();
 t.TestData.ref = readtable(fullfile(root, 'ltspice', 'reference.csv'));
 end
 
-function testWrightOmegaIdentity(t)
+function testOmegaIdentity(t)
 z = [-50 -5 -1 0 0.5 1 1.5 5 100 5000];
-w = wrightOmega(z);
+w = solveOmega(z);
 verifyEqual(t, w + log(w), z, 'AbsTol', 1e-10, 'RelTol', 1e-12);
-verifyEqual(t, wrightOmega(1), 1, 'AbsTol', 1e-14);       % 1 + log(1) = 1
+verifyEqual(t, solveOmega(1), 1, 'AbsTol', 1e-14);       % 1 + log(1) = 1
+verifyEqual(t, solveOmega(-1e6), 0, 'AbsTol', 1e-300);
 end
 
 function testDiodeCurrentSatisfiesCircuit(t)
@@ -25,7 +26,7 @@ fwd = v > 0;
 back = i*100 + 2*p.n*p.Vt*log1p(i/p.Is);
 verifyEqual(t, back(fwd), v(fwd), 'RelTol', 1e-7);
 verifyEqual(t, i(v == 0), 0, 'AbsTol', 1e-15);
-verifyEqual(t, i(v <= -1), [-p.Is -p.Is], 'RelTol', 1e-6);
+verifyEqual(t, i(v <= -1), p.Is*expm1(v(v <= -1)/(2*p.n*p.Vt)), 'RelTol', 1e-5);
 end
 
 function testIdealDiodeGivesTextbookRectifiers(t)
@@ -39,17 +40,36 @@ verifyEqual(t, [h.eff b.eff], [4 8]/pi^2, 'AbsTol', 2e-3);
 verifyEqual(t, [h.ripple b.ripple], sqrt([pi^2/4 pi^2/8] - 1), 'AbsTol', 2e-3);
 end
 
-function testRippleApproachesHandFormula(t)
-% Vr = I/(2*f*C) overestimates, and the error falls as C grows.
+function testRippleMatchesIdealDiodeTheory(t)
+% Ideal diode, no resistance: discharge lasts from one peak until the next
+% rising half-sine meets the capacitor voltage.
+q = t.TestData.p;  q.n = 1e-4;  q.Rs = 0.005;
+I = 0.05;  C = 2200e-6;  w = 2*pi*q.f;
+r = simulateFilter(q, C, @(v) I*min(max(v, 0), 1), 0.1);
+theory = fzero(@(Vr) I/C*(pi - acos(1 - Vr/q.Vm))/w - Vr, [1e-3 1]);
+verifyEqual(t, r.vMax - r.vMin, theory, 'RelTol', 0.01);
+end
+
+function testHandFormulaOverestimatesRipple(t)
 p = t.TestData.p;
-I = 0.05;  err = zeros(1, 2);  Cs = [470e-6 2200e-6];
+I = 0.05;  err = zeros(1, 2);  Cs = [100e-6 1000e-6];
 for k = 1:2
-    r = simulateFilter(p, Cs(k), @(v) I*(v > 0), 0.3);
+    r = simulateFilter(p, Cs(k), @(v) I*min(max(v, 0), 1), 0.2);
     err(k) = I/(2*p.f*Cs(k))/(r.vMax - r.vMin) - 1;
 end
 verifyGreaterThan(t, err, 0);
 verifyLessThan(t, err(2), err(1));
-verifyLessThan(t, err(2), 0.15);
+end
+
+function testRungeKuttaConvergesWithFourthOrder(t)
+f = @(t, y) -3*y + sin(t);
+exact = (3*sin(1) - cos(1) + exp(-3))/10;
+e = zeros(1, 2);
+for k = 1:2
+    [~, y] = rungeKutta4(f, 1, 0.02/k);
+    e(k) = abs(y(end) - exact);
+end
+verifyEqual(t, log2(e(1)/e(2)), 4, 'AbsTol', 0.2);
 end
 
 function testCapacitorChargeBalancesInSteadyState(t)
