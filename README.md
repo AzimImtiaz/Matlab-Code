@@ -43,6 +43,7 @@ The [Second-Year (Level-2) collection](Level-2) is in progress.
 | 07 | [Electrostatic Field Solver](Level-2/07-Electrostatic-Field-Solver) | EEE 241 | Laplace and Poisson equations, finite volumes, SOR, capacitance, fringing field, method of moments |
 | 08 | [Three-Phase Induction Motor](Level-2/08-Three-Phase-Induction-Motor) | EEE 243 | Equivalent circuit, pull-out torque, standard tests, starting, V/f control, two-axis transient |
 | 09 | [Synchronous Machine](Level-2/09-Synchronous-Machine) | EEE 243 | Open- and short-circuit tests, EMF, MMF and Potier regulation, V-curves, two-axis theory, equal-area criterion |
+| 10 | [Op-Amp and Active Filter Design](Level-2/10-Op-Amp-and-Active-Filters) | EEE 245 | Gain-bandwidth product, slew rate, Butterworth and Chebyshev design, Sallen-Key, tolerance yield, LTspice |
 
 ## Running the projects
 
