@@ -1,0 +1,91 @@
+LEVEL-3 PROJECT 10: ANTENNA DESIGN SIMULATOR
+
+--- 1. Thin dipoles, wire radius 0.001 wavelengths ---
+Length     Rr (max)      Z at the feed          D    D dBi     HPBW
+ 0.02       0.000 ohm     0.08  -2481.92j   1.5002     1.76    90.0
+ 0.10       0.191 ohm     2.00  -1070.43j   1.5050     1.78    89.5
+ 0.25       6.716 ohm    13.43   -446.68j   1.5318     1.85    87.0
+ 0.50      73.079 ohm    73.08    +42.52j   1.6409     2.15    78.1
+ 0.75     185.680 ohm   371.36   +793.18j   1.8821     2.75    64.0
+ 1.25     106.463 ohm   212.93   -483.41j   3.2825     5.16    32.6
+ 1.50     105.421 ohm   105.42    +45.51j   2.2263     3.48    32.8
+Resonance: L = 0.4775 wavelengths, R = 63.98 ohm
+Quarter-wave monopole on a perfect ground plane: Z = 36.54 +21.26j ohm, D = 3.2818 (5.16 dBi)
+Saved figure: figures/01_dipole_patterns.png
+
+--- 2. Induced EMF method against Antenna Toolbox (method of moments) ---
+Length       this project (ohm)          toolbox (ohm)     D dBi (both)
+ 0.30         20.13    -333.37j       18.60    -322.58j    1.894   1.869
+ 0.40         39.92    -141.41j       40.87    -138.04j    2.003   1.985
+ 0.45         54.29     -50.69j       58.98     -49.19j    2.071   2.060
+ 0.47         61.19     -13.95j       68.23     -13.51j    2.102   2.093
+ 0.50         73.08     +42.52j       84.85     +43.19j    2.151   2.146
+ 0.55         98.11    +142.80j      122.81    +143.17j    2.242   2.245
+ 0.60        132.38    +255.97j      180.47    +255.00j    2.345   2.358
+ 0.70        254.06    +560.80j      426.35    +526.02j    2.596   2.630
+Efficiency of a copper dipole (radius 0.0001 wavelengths):
+       1 MHz: length 0.01: 93.4 %, 0.05: 98.6 %, 0.5: 99.86 %  (gain 1.47, 1.70, 2.14 dBi)
+      30 MHz: length 0.01: 72.2 %, 0.05: 92.9 %, 0.5: 99.23 %  (gain 0.35, 1.44, 2.12 dBi)
+    1000 MHz: length 0.01: 31.1 %, 0.05: 69.3 %, 0.5: 95.70 %  (gain -3.32, 0.17, 1.96 dBi)
+Saved figure: figures/02_dipole_length.png
+
+--- 3. Uniform broadside arrays, half-wave spacing ---
+   N          D   HPBW deg   FNBW deg side lobe dB
+   2      2.000      60.00        NaN          NaN
+   4      4.000      26.32      60.00       -11.30
+   8      8.000      12.80      28.95       -12.80
+  10     10.000      10.21      23.05       -12.97
+  16     16.000       6.36      14.35       -13.15
+  32     32.000       3.17       7.15       -13.23
+Saved figure: figures/03_uniform_arrays.png
+10 elements: largest D = 16.71 at d = 0.920, and 10.00 at d = 1.0
+
+--- 4. Scanning, 10 elements ---
+Direction   phase deg   HPBW deg          D limit d/lambda          found
+    90 deg        0.0      10.21     10.000          1.000          0.956
+    75 deg      -46.6      10.57     10.000          0.794          0.760
+    60 deg      -90.0      11.81     10.000          0.667          0.638
+    45 deg     -127.3      14.58     10.000          0.586          0.560
+    30 deg     -155.9      21.75     10.000          0.536          0.514
+ordinary end-fire    D = 10.000, HPBW 69.4 deg, side lobe -12.97 dB
+Hansen-Woodyard      D = 17.790, HPBW 38.6 deg, side lobe -9.08 dB
+Saved figure: figures/04_scanning_endfire.png
+
+--- 5. Amplitude distributions, 10 elements, d = 0.5 ---
+Distribution                  D   HPBW deg   side lobe dB   amplitudes (half of the array)
+uniform                  10.000      10.21         -12.97   1.000 1.000 1.000 1.000 1.000
+Chebyshev 20 dB           9.622      11.19         -20.00   1.000 0.921 0.778 0.594 0.642
+Chebyshev 30 dB           8.473      13.04         -30.00   1.000 0.878 0.669 0.430 0.258
+binomial                  5.392      20.22            NaN   1.000 0.667 0.286 0.071 0.008
+Saved figure: figures/05_tapers.png
+Saved figure: figures/06_patterns_3d.png
+
+--- 6. Planar array of 8 x 8 elements, d = 0.5 ---
+D = 23.22 dBi broadside, 22.44 dBi at 35 deg
+
+--- 7. Two parallel half-wave dipoles ---
+d = 0.10: Z12 =   67.29   +7.53j ohm, driving impedance in phase 140.4 +50.0j ohm
+d = 0.25: Z12 =   40.76  -28.33j ohm, driving impedance in phase 113.8 +14.2j ohm
+d = 0.50: Z12 =  -12.52  -29.91j ohm, driving impedance in phase 60.6 +12.6j ohm
+d = 1.00: Z12 =    4.01  +17.73j ohm, driving impedance in phase 77.1 +60.2j ohm
+Five dipoles, d = 0.5, equal currents, resistance of each: 63.8  50.2  56.0  50.2  63.8 ohm
+Equal sources of 73 ohm instead: currents 0.939  1.104  1.000  1.104  0.939
+
+--- 8. Polarisation ---
+Wave              axial ratio       tilt    sense | loss with a receiving antenna: horizontal, slant 45 deg, right circular, left circular
+horizontal                Inf        0.0   linear | 1.000   0.500   0.500   0.500
+slant 45 deg              Inf       45.0   linear | 0.500   0.000   0.500   0.500
+right circular          1.000        0.0    right | 0.500   0.500   1.000   0.000
+left circular           1.000        0.0     left | 0.500   0.500   0.000   1.000
+elliptical              2.484       16.8    right | 0.800   0.300   0.846   0.154
+Saved figure: figures/07_coupling_polarisation_link.png
+Link 2.4 GHz, 1 km, 0.1 W, gains 2.15 and 8 dBi: -69.90 dBm; receiving antenna circular: -72.91 dBm
+
+--- 9. Rectangular patch, transmission-line and cavity model ---
+Design                         W mm     L mm      eff    dL mm  edge ohm    y0 mm    D dBi     BW %
+10 GHz, 2.2, 1.588 mm         11.85     9.05    1.972    0.811     228.4     3.12     7.37     6.48
+2.45 GHz, 2.2, 1.588 mm       48.37    40.46    2.108    0.837     244.7    14.19     7.22     1.45
+2.45 GHz, FR4 4.4, 1.6 mm     37.23    28.81    4.081    0.739     321.4    10.69     6.09     1.12
+5.8 GHz, 2.2, 0.787 mm        20.43    17.02    2.096    0.414     243.9     5.96     7.23     1.71
+Stored method-of-moments run, 2.45 GHz design, feed at L/4: resonance 2.386 GHz (-2.6 %), R = 105.0 ohm (model 122.3), D = 7.99 dBi (model 7.22)
+Saved figure: figures/08_patch.png
