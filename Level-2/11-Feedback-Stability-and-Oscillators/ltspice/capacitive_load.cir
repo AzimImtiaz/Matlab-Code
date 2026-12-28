@@ -1,0 +1,18 @@
+* Level-2 Project 11: TL07x-type follower, 10 nF load, without and with isolation resistor
+Vin in 0 PULSE(0 0.1 1u 1n 1n 1 2)
+E1 a1 0 in o1 200k
+R1 a1 b1 1k
+C1 b1 0 {200k/(2*pi*3Meg*1k)}
+E2 c1 0 b1 0 1
+Ro1 c1 o1 125
+CL1 o1 0 10n
+E3 a2 0 in o2 200k
+R2 a2 b2 1k
+C2 b2 0 {200k/(2*pi*3Meg*1k)}
+E4 c2 0 b2 0 1
+Ro2 c2 o2 125
+Riso o2 load 30
+CL2 load 0 10n
+.tran 0 21u 0 5n
+.options reltol=1e-6 plotwinsize=0 numdgt=15
+.end
