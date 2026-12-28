@@ -141,7 +141,7 @@ Full output: [`results/dc_generator_results.txt`](results/dc_generator_results.t
 | Breakdown current formula against the curve | The two solutions meet there and none exist beyond it |
 | Build-up time against a direct integral of the separated equation | Within 0.01 % |
 | No build-up above critical resistance, below critical speed or without residual flux | Confirmed |
-| Simulink diagram against `ode45` | Within 1 mV |
+| Simulink diagram against the MATLAB function | Equal; both use `ode45`, so this checks the diagram, not the integration |
 | Automated tests | 9 pass |
 
 These checks confirm that the equations are solved correctly. They do not confirm that the parameters match a particular machine.
