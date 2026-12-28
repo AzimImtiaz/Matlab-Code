@@ -1,0 +1,78 @@
+LEVEL-3 PROJECT 04: 8086 INSTRUCTION-SUBSET SIMULATOR
+Educational subset, functional model: not cycle accurate.
+
+--- 1. sum_array.asm: listing and first executed instructions ---
+0100  8B 0E 33 01              mov  cx, [count]
+0104  BE 23 01                 mov  si, data1
+0107  31 C0                    xor  ax, ax             ; sum
+0109  8B 1C                    mov  bx, [si]           ; largest value so far
+010B  03 04                    next:   add  ax, [si]
+010D  39 1C                    cmp  [si], bx
+010F  7E 02                    jle  skip
+0111  8B 1C                    mov  bx, [si]
+0113  83 C6 02                 skip:   add  si, 2
+0116  E2 F3                    loop next
+0118  A3 2F 01                 mov  [total], ax
+011B  89 1E 31 01              mov  [largest], bx
+011F  B4 4C                    mov  ah, 4Ch
+0121  CD 21                    int  21h
+0123  78 00 D3 FF 2C 01 07 00 18 FC FF 00 data1   dw 120, -45, 300, 7, -1000, 255
+012F  00 00                    total   dw 0
+0131  00 00                    largest dw 0
+0133  06 00                    count   dw 6
+
+CS:IP      Bytes          Instruction              AX   BX   CX   DX   SI   SP    Flags set
+0700:0100  8B 0E 33 01    MOV CX, WORD [0133h]     0000 0000 0006 0000 0000 FFFE  
+0700:0104  BE 23 01       MOV SI, 123h             0000 0000 0006 0000 0123 FFFE  
+0700:0107  31 C0          XOR AX, AX               0000 0000 0006 0000 0123 FFFE  PF ZF
+0700:0109  8B 1C          MOV BX, WORD [SI]        0000 0078 0006 0000 0123 FFFE  PF ZF
+0700:010B  03 04          ADD AX, WORD [SI]        0078 0078 0006 0000 0123 FFFE  PF
+0700:010D  39 1C          CMP WORD [SI], BX        0078 0078 0006 0000 0123 FFFE  PF ZF
+0700:010F  7E 02          JLE 0113h                0078 0078 0006 0000 0123 FFFE  PF ZF
+0700:0113  83 C6 02       ADD SI, 2                0078 0078 0006 0000 0125 FFFE  
+0700:0116  E2 F3          LOOP 010Bh               0078 0078 0005 0000 0125 FFFE  
+0700:010B  03 04          ADD AX, WORD [SI]        004B 0078 0005 0000 0125 FFFE  CF PF
+0700:010D  39 1C          CMP WORD [SI], BX        004B 0078 0005 0000 0125 FFFE  AF SF
+0700:010F  7E 02          JLE 0113h                004B 0078 0005 0000 0125 FFFE  AF SF
+39 instructions; sum = -363 (expected -363), largest = 300 (expected 300)
+Saved figure: figures/01_program_trace.png
+
+--- 2. Example programs ---
+factorial        8! = 40320 (MATLAB: 40320), 98 instructions, stack depth 48 bytes
+wide_arithmetic  12345678h + 00FFABCDh = 13340245h (MATLAB: 13340245h)
+                 12345678h - 00FFABCDh = 1134AAABh (MATLAB: 1134AAABh)
+                 BCD 5839 + 2767 = 8606;  1000000/300 = 3333 remainder 100
+strings          length 19, output "INTEL 8086, 16 BITS"
+bubble_sort      [200   13   77    0  255   42   42    9  128    1]
+              -> [0    1    9   13   42   42   77  128  200  255], 371 instructions
+Saved figure: figures/02_stack_and_sort.png
+
+--- 3. Checks against independent references ---
+Saved figure: figures/03_flag_regions.png
+Assembler: 858 of 858 bytes equal to FASM 1.64 (8 programs)
+ALU: 3000 results recorded on a real x86 CPU are compared in the tests
+
+--- 4. Address decoding (word accesses) ---
+Address  Chip    Banks     A0  BHE  Cycles  Chip address
+00000    RAM     even+odd  0   0    1       00000
+00101    RAM     odd       1   0    2       00080
+3FFFE    RAM     even+odd  0   0    1       1FFFF
+40000    unused  even+odd  0   0    1       00000
+C0000    ROM     even+odd  0   0    1       00000
+FFFF0    ROM     even+odd  0   0    1       1FFF8
+Saved figure: figures/04_memory_and_bus.png
+
+--- 5. Keypad and seven-segment display through the 8255 ---
+Pressed: 0 7 F 9    displayed: 0 7 F 9    instructions: 202
+Saved figure: figures/05_keypad_display.png
+
+--- 6. 8253 timer, 8259 interrupt controller ---
+Ticks counted: 5; service routine starts at clocks 119  219  319  419  519
+Period: 100  100  100  100 clocks; CPU halted 88.3 % of the time
+Saved figure: figures/06_timer_interrupt.png
+
+--- 7. Asynchronous serial frame ---
+"K" = 4Bh, even parity: frame 01101001001
+Error-free for clock errors from -5.25 % to 5.85 % (8 data bits, no parity)
+Theory: -5.26 % (stop bit, 0.5/9.5) and +5.88 % (last data bit, 0.5/8.5, line idle afterwards)
+Saved figure: figures/07_serial_frame.png

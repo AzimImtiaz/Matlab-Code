@@ -1,0 +1,80 @@
+LEVEL-3 PROJECT 07: DIGITAL ELECTRONICS LABORATORY
+
+--- 1. Number systems ---
+2026.625 (base 10) = 11111101010.101 (base 2)
+11111101010.101 (base 2) = 7EA.A (base 16)
+7EA.A (base 16) = 3752.5 (base 8)
+0.1 (base 10) = 0.0001100110011001 (base 2)
+  90 +   60 = -106 in 8 bits (10010110), carry 0, overflow 1
+ -70 +  -80 =  106 in 8 bits (01101010), carry 1, overflow 1
+ 100 +  -28 =   72 in 8 bits (01001000), carry 1, overflow 0
+BCD 5839 + 2767 = 8606, carry Gray code 0-15: 0000 0001 0011 0010 0110 0111 0101 0100 1100 1101 1111 1110 1010 1011 1001 1000
+
+--- 2. Minimisation (Quine-McCluskey) ---
+given expression: A'B'C'D' + A'B'CD' + A'BC'D + A'BCD + AB'C'D' + AB'CD' + ABC'D + ABCD + A'BCD'
+given expression       F = B'D' + BD + A'BC                 4 primes, 2 essential,  7 literals, truth table equal
+prime number 0-15      F = A'B'C + B'CD + BC'D + A'BD       5 primes, 3 essential, 12 literals, truth table equal
+BCD digit, segment e   F = B'D' + CD'                       5 primes, 2 essential,  4 literals, truth table equal
+cyclic map             F = A'B'C' + A'BD + AB'D' + ABC      8 primes, 0 essential, 12 literals, truth table equal
+Saved figure: figures/01_kmaps.png
+
+--- 3. Static hazard of F = AB + A'C ---
+Minimal cover A'C + AB: 2 changes of F for B = C = 1
+All primes    A'C + AB + BC: 0 changes of F
+Saved figure: figures/02_hazard.png
+
+--- 4. Gate networks checked with all input combinations ---
+mux4         6 inputs  1 outputs   7 gates
+demux4       3 inputs  4 outputs   6 gates
+decoder3     4 inputs  8 outputs  11 gates
+priority4    4 inputs  3 outputs   5 gates
+comparator   8 inputs  3 outputs  15 gates
+segments     4 inputs  7 outputs  27 gates
+ripple       9 inputs  5 outputs  20 gates
+lookahead    9 inputs  5 outputs  26 gates
+addsub       9 inputs  6 outputs  25 gates
+The comparison with the truth tables is part of the tests.
+ 4-bit adder: ripple  16 ns ( 20 gates), 4-bit look-ahead groups   7 ns ( 26 gates)
+ 8-bit adder: ripple  32 ns ( 40 gates), 4-bit look-ahead groups  11 ns ( 52 gates)
+12-bit adder: ripple  48 ns ( 60 gates), 4-bit look-ahead groups  15 ns ( 78 gates)
+16-bit adder: ripple  64 ns ( 80 gates), 4-bit look-ahead groups  19 ns (104 gates)
+20-bit adder: ripple  80 ns (100 gates), 4-bit look-ahead groups  23 ns (130 gates)
+24-bit adder: ripple  96 ns (120 gates), 4-bit look-ahead groups  27 ns (156 gates)
+Saved figure: figures/03_adders.png
+Saved figure: figures/04_seven_segments.png
+
+--- 5. Edge-triggered flip-flop from six NAND gates ---
+Q after 5 rising edges: 1  0  0  1  1, D at the edges: 1  0  0  1  1
+Clock-to-output delay 4 to 6 ns (gates: 2 ns)
+ripple       counter: 1  2  3  4  5  6  7  0  1; settles within 14.3 ns; decoder "count = 4": 2 false pulse(s), longest 6.1 ns
+synchronous  counter: 1  2  3  4  5  6  7  0  1; settles within 6.1 ns; decoder "count = 4": 2 false pulse(s), longest 2.0 ns
+Saved figure: figures/05_flipflop_counters.png
+
+--- 6. Decade counter with three flip-flop types ---
+D  flip-flops: 18 literals in  8 terms, unused states reach the cycle: yes
+T  flip-flops:  9 literals in  5 terms, unused states reach the cycle: yes
+JK flip-flops: 11 literals in  8 terms, unused states reach the cycle: yes
+   JA = BCD            KA = D
+   JB = CD             KB = CD
+   JC = A'D            KC = D
+   JD = 1              KD = 1
+Sequence 1011 in 10110111010110: found at 4   7  13
+
+--- 7. Shift registers ---
+ring     period 4
+johnson  period 8
+lfsr     period 15
+Saved figure: figures/06_registers.png
+
+--- 8. Traffic light controller ---
+D2 = X'YZDM + X'YZDC' + YZ'DP + XZ' + XD'
+D1 = X'Y'ZD + XYZ' + XYC + YZ'C + YZ'P + YD' + YM'C
+D0 = Y'Z'DP + YZM'C + Z'DCP' + XZ'D + ZD' + XYZC
+(state bits X Y Z, D minimum time over, M maximum time over, C car waiting, P pedestrian)
+Equations against the state table: equal for all 128 combinations
+States in which two streams may move: 0 of 8
+Longest possible wait: car on the side road 29 s, pedestrian 38 s
+2 h simulation, one car per 12 s, one request per 60 s:
+  side road: 594 cars, mean wait 11.1 s, longest 29.9 s; pedestrians: 121, mean 12.0 s, longest 28.3 s
+  main road green 42.5 %, side road green 16.5 %, walk 7.9 % of the time
+Saved figure: figures/07_traffic_light.png

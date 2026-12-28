@@ -1,0 +1,109 @@
+LEVEL-3 PROJECT 09: TRANSMISSION AND DISTRIBUTION ANALYZER
+
+--- 1. Parameters of a 230 kV, 50 Hz line, ACSR Drake, 8 m horizontal spacing, 50 degC ---
+Bundle      R ohm/km    L mH/km    C nF/km   X ohm/km     Zc ohm     SIL MW
+1             0.0797     1.3575      8.462     0.4265      400.5      132.1
+2             0.0399     0.9896     11.491     0.3109      293.5      180.3
+3             0.0266     0.8670     13.047     0.2724      257.8      205.2
+4             0.0199     0.7884     14.306     0.2477      234.7      225.3
+Skin effect raises R by 1.31 %. The earth raises C by 0.99 %.
+Corona starts at 284 kV (fair weather, surface factor 0.85)
+Saved figure: figures/01_line_parameters.png
+
+--- 2. Line models: sending voltage for 230 kV, 120 MW, pf 0.9 lagging ---
+      km     short kV        pi kV         T kV      long kV
+      50       237.68       237.36       237.35       237.36
+     100       245.77       244.49       244.43       244.45
+     250       272.08       264.38       263.41       263.78
+     400       300.84       281.95       277.77       279.44
+     600       341.90       302.16       287.26       293.56
+Error above 1 %: short model from 140 km, pi model from 420 km
+250 km: A = 0.9648 at 0.39 deg, B = 107.18 ohm at 79.54 deg, AD - BC = 1.0000000000
+120 MW at               Vs kV   regulation   efficiency    loss MW
+pf 0.8 lagging         277.63      25.12 %      94.29 %       7.27
+pf 0.9 lagging         263.78      18.87 %      95.28 %       5.95
+pf 1.0 lagging         238.83       7.63 %      95.65 %       5.46
+pf 0.9 leading         214.40      -3.38 %      94.15 %       7.45
+Best efficiency 98.96 % at 20 MW
+Saved figure: figures/02_line_models.png
+
+--- 3. Ferranti effect ---
+Natural load (SIL) 132.1 MW, wavelength 5876 km
+ 100 km open line: receiving voltage 0.57 % above the sending voltage, charging 14.1 Mvar
+ 250 km open line: receiving voltage 3.65 % above the sending voltage, charging 36.0 Mvar
+ 400 km open line: receiving voltage 9.80 % above the sending voltage, charging 59.9 Mvar
+ 600 km open line: receiving voltage 24.48 % above the sending voltage, charging 98.0 Mvar
+250 km, pf 0.9 lagging: largest load 144 MW
+250 km, unity: largest load 215 MW
+250 km, pf 0.95 leading: largest load 278 MW
+Saved figure: figures/03_profiles_and_limits.png
+
+--- 4. Compensation of the 250 km line, 120 MW, pf 0.9 lagging, Vs = 230 kV ---
+Compensation                    Vr kV    loss MW       P max MW
+none                           179.85      10.04            144
+shunt capacitor 50 Mvar        210.07       6.39            158
+series capacitor 40 %          201.91       7.91            216
+both                           217.07       6.03            229
+Shunt compensation needed for Vr = 230 kV at 120 MW: 79.0 Mvar capacitive
+Reactor needed at no load: 17.7 Mvar
+none     system 0.80 / 1.20 p.u.: bus voltage 0.800 / 1.200 p.u., Q +0.000 / +0.000 p.u.
+svc      system 0.80 / 1.20 p.u.: bus voltage 0.914 / 1.116 p.u., Q +0.418 / -0.374 p.u.
+statcom  system 0.80 / 1.20 p.u.: bus voltage 0.925 / 1.125 p.u., Q +0.463 / -0.337 p.u.
+Saved figure: figures/04_compensation.png
+
+--- 5. Tap changer over one day ---
+Setting                            operations      min V      max V
+fixed tap                                   0     0.9359     0.9851
+band 1.25 %, delay 2 min                   10     0.9807     1.0140
+band 0.8 %, delay 2 min                    12     0.9807     1.0112
+band 1.25 %, delay 1 min                   10     0.9876     1.0120
+Saved figure: figures/05_tap_changer.png
+
+--- 6. DC distributor, 400 m, 0.5 mohm/m, taps 60 A, 80 A, 50 A and 0.2 A/m, 230 V ---
+fed at one end               Ia =  270.0 A, Ib =    0.0 A, lowest 201.45 V at 400 m, loss 5636 W
+fed at both ends, 230 V      Ia =  127.2 A, Ib =  142.8 A, lowest 222.02 V at 220 m, loss 1561 W
+both ends, 230 V and 226 V   Ia =  147.2 A, Ib =  122.8 A, lowest 219.82 V at 220 m, loss 1641 W
+Saved figure: figures/06_distributors.png
+
+--- 7. 33-bus radial feeder, 12.66 kV ---
+Case                              loss kW     lowest V   at bus
+radial, as published               202.68    0.9131 pu       18
+capacitors at 14, 24, 30           133.49    0.9355 pu       18
+reconfigured                       139.55    0.9378 pu       32
+reconfigured + capacitors           93.86    0.9521 pu       33
+all switches closed (ring)         123.29    0.9533 pu       32
+Published: 202.7 kW and 0.9131 p.u. at bus 18 (radial), 139.55 kW (reconfigured)
+Load              loss kW     lowest V
+      50 %          47.07    0.9583 pu
+     100 %         202.68    0.9131 pu
+     160 %         575.36    0.8528 pu
+Saved figure: figures/07_feeder.png
+
+--- 8. Conductor volume relative to two-wire DC, pf 0.8 ---
+DC, 2 wires, one earthed                 1.0000
+DC, 2 wires, midpoint earthed            0.2500
+DC, 3 wires                              0.3125
+AC, 1 phase, one earthed                 3.1250
+AC, 1 phase, midpoint earthed            0.7813
+AC, 3 phase, 3 wires                     0.7812
+AC, 3 phase, 4 wires                     0.9115
+HVDC against AC, 1000 MW, assumed costs: equal cost at 402 km, equal loss at 102 km
+Saved figure: figures/08_economy.png
+
+--- 9. Mechanics: span 350 m, 20 % of strength at 15 degC in still air ---
+Sag: catenary 8.7320 m, parabola 8.7248 m, conductor length 350.580 m
+State                                    H kN      sag m   % strength
+5 degC, still air                       29.39       8.33         21.1   swing 0 deg
+15 degC, still air                      28.02       8.73         20.1   swing 0 deg
+75 degC, still air                      22.25      11.00         16.0   swing 0 deg
+15 degC, wind 800 Pa                    43.18       9.80         31.0   swing 55 deg
+-5 degC, 12 mm ice, wind 200 Pa         50.94       9.42         36.6   swing 19 deg
+Supports differ by 40 m: lowest point of the curve 25 m outside the span (uplift at the lower tower), higher tension 28.66 kN
+Saved figure: figures/09_sag_tension.png
+
+--- 10. Insulator strings, earth capacitance 0.1 C ---
+ 3 discs: line-side disc 38.4 % of the voltage, efficiency 86.8 %; with guard ring (0.05 C): 91.8 %
+ 5 discs: line-side disc 29.9 % of the voltage, efficiency 66.9 %; with guard ring (0.05 C): 75.9 %
+ 8 discs: line-side disc 27.4 % of the voltage, efficiency 45.6 %; with guard ring (0.05 C): 55.3 %
+14 discs: line-side disc 27.0 % of the voltage, efficiency 26.4 %; with guard ring (0.05 C): 33.3 %
+Saved figure: figures/10_insulators.png

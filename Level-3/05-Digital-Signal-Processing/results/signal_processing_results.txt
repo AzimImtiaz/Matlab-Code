@@ -1,0 +1,78 @@
+LEVEL-3 PROJECT 05: DIGITAL SIGNAL PROCESSING
+
+--- 1. Quantisation of a full-scale sine ---
+ 4 bits:  24.74 dB measured,  25.84 dB from 6.02 N + 1.76
+ 8 bits:  49.75 dB measured,  49.93 dB from 6.02 N + 1.76
+12 bits:  73.97 dB measured,  74.01 dB from 6.02 N + 1.76
+16 bits:  98.11 dB measured,  98.09 dB from 6.02 N + 1.76
+With the peak at full scale the largest code clips: 23.24 dB for 4 bits
+Saved figure: figures/01_quantisation.png
+
+--- 2. Sampling and reconstruction ---
+Apparent frequency of tones from 0 to 2500 Hz at fs = 1 kHz: largest error 0.25 Hz against folding rule
+fs =  700 Hz: RMS error  36.65 % (sinc),  80.51 % (hold)
+fs =  800 Hz: RMS error   0.56 % (sinc),  71.12 % (hold)
+fs = 1000 Hz: RMS error   0.07 % (sinc),  58.79 % (hold)
+fs = 2000 Hz: RMS error   0.01 % (sinc),  29.86 % (hold)
+Saved figure: figures/02_sampling.png
+
+--- 3. Difference equation and convolution ---
+Impulse response against closed form: largest error 7.1e-16
+Linear      : 1   3   6  10  14  16  16  14   9   5   2
+Circular  8 : 10   8   8  10  14  16  16  14
+Circular 11 : 1   3   6  10  14  16  16  14   9   5   2
+Overlap-add against direct convolution, 65536 samples:
+  1025 taps: largest difference 2.8e-13, 71 against 1025 multiplications per sample
+  Block processing needs fewer multiplications from 33 taps (of the lengths tested)
+Saved figure: figures/03_systems_convolution.png
+
+--- 4. DFT and FFT ---
+     N |      complex multiplications |           run time (ms) | largest error against fft
+       |       DFT   radix-2  radix-4 |     DFT radix-2 radix-4 |      DFT  radix-2  radix-4
+    16 |       256        17        9 |    0.39    0.03    0.95 | 3.7e-16  2.3e-16  1.1e-16
+    64 |      4096       129       81 |    0.19    0.05    0.04 | 3.0e-16  3.0e-16  1.6e-16
+   256 |     65536       769      513 |    2.42    0.13    0.14 | 4.0e-16  4.4e-16  4.6e-16
+  1024 |   1048576      4097     2817 |   21.93    0.29    0.23 | 7.2e-16  6.1e-16  4.6e-16
+  4096 |  16777216     20481    14337 |  249.03    0.84    0.57 | 1.5e-15  6.7e-16  6.8e-16
+Run times depend on this computer; the operation counts do not.
+Saved figure: figures/04_fft.png
+
+--- 5. Windows ---
+Window         main lobe (bins)  side lobe (dB)   noise bandwidth
+rectangular                2.00           -13.3             1.000
+hann                       4.01           -31.5             1.503
+hamming                    4.02           -42.7             1.365
+blackman                   6.01           -58.1             1.730
+kaiser                     5.48           -58.6             1.669
+Largest line of a unit sine: 1.000 on a bin, 0.642 between bins
+Saved figure: figures/05_windows.png
+
+--- 6. FIR low-pass, order 60, cutoff 1200 Hz, fs = 8 kHz ---
+Window          attenuation     -1 dB to stop band    predicted lobe
+rectangular         21.3 dB                 120 Hz            262 Hz
+hann                44.0 dB                 334 Hz            533 Hz
+hamming             53.1 dB                 338 Hz            545 Hz
+blackman            75.4 dB                 524 Hz            800 Hz
+Kaiser window for 60 dB: order 74 estimated, 76 needed
+
+--- 7. Same specification: pass 1000 Hz (0.1 dB), stop 1400 Hz (60 dB) ---
+Filter                      pass (dB)    stop (dB)   mult./sample    delay (samples)
+Kaiser FIR, order 76           -0.007        -60.4             39      38.0 to 38.0
+Butterworth, order 23          -0.100        -61.9             25      16.3 to 34.6
+Chebyshev I, order 11          -0.100        -67.8             13      11.3 to 48.8
+Saved figure: figures/06_filters.png
+Saved figure: figures/07_phase_and_poles.png
+
+--- 8. Frequency warping of the bilinear transform ---
+Wanted  500 Hz: -3 dB at  500.0 Hz with prewarping,  493.7 Hz without
+Wanted 1500 Hz: -3 dB at 1500.0 Hz with prewarping, 1355.6 Hz without
+Wanted 3000 Hz: -3 dB at 3000.0 Hz with prewarping, 2207.8 Hz without
+Saved figure: figures/08_bilinear.png
+
+--- 9. Coefficient quantisation: Chebyshev order 8, 200 Hz at 8 kHz ---
+Largest pole radius of the filter: 0.9945
+32 bits: direct form largest pole radius 1.0465 (UNSTABLE), pass-band error of sections 0.000 dB
+24 bits: direct form largest pole radius 1.1464 (UNSTABLE), pass-band error of sections 0.001 dB
+16 bits: direct form largest pole radius 1.4441 (UNSTABLE), pass-band error of sections 0.092 dB
+12 bits: direct form largest pole radius 2.0967 (UNSTABLE), pass-band error of sections 1.509 dB
+Saved figure: figures/09_word_length.png
