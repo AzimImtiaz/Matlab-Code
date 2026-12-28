@@ -4,7 +4,7 @@
 
 ## Project overview
 
-This project models a 5 HP separately excited DC motor from its circuit and torque equations. It then uses the model for the main DC motor topics of the course: torque-speed characteristics, starting, and speed control. A closed-loop controller holds the speed when the load changes.
+This project models a 5 HP separately excited DC motor from its circuit and torque equations. It then uses the model for the main DC motor topics of the course: torque-speed characteristics, starting, speed control and braking. A closed-loop controller holds the speed when the load changes.
 
 The equations are solved in MATLAB with `ode45` and checked against two Simulink models, one of which is MathWorks' own DC machine block.
 
@@ -18,6 +18,7 @@ A DC motor connected directly to its supply draws several times its rated curren
 - Compare armature-voltage, armature-resistance and field control.
 - Design a stepped starter that keeps the current between two limits.
 - Design a current and speed controller and explain every gain.
+- Compare dynamic, plugging and regenerative braking.
 - Verify the model against theory and an independent implementation.
 
 ## Relevant theory
@@ -56,6 +57,16 @@ R_1 = \frac{V}{I_1}, \qquad \frac{R_k}{R_{k+1}} = \gamma = \frac{I_1}{I_2} = \le
 
 **Set-point weight.** The closed-loop poles satisfy $s^2 + \omega_{cs}s + \omega_{cs}^2/5 = 0$, so they lie at $`0.276\,\omega_{cs}`$ and $`0.724\,\omega_{cs}`$. An ordinary PI puts a zero at $`0.2\,\omega_{cs}`$, slower than both, and that zero causes overshoot. If the proportional term acts on $`b\,\omega_{ref} - \omega`$, the zero moves to $`0.2\,\omega_{cs}/b`$. Choosing $b = 0.2/0.276 = 0.724$ cancels the slow pole.
 
+**Braking.** Every method makes the armature current negative, so the torque opposes the rotation. They differ in the voltage applied, and so in where the energy goes:
+
+| Method | Applied voltage | Initial current | Energy goes to |
+|---|---|---|---|
+| Dynamic | $0$ | $-E_a/(R_a+R_{ext})$ | Resistor and armature |
+| Plugging | $-V$ | $-(V+E_a)/(R_a+R_{ext})$ | Resistor and armature, plus more from the supply |
+| Regenerative | slightly below $E_a$ | $-(E_a-V)/R_a$ | Armature, and back to the supply |
+
+The energy plugging takes from the supply can be found by hand. Without friction, $`K\int i_a\,dt = -J\omega_0`$, so $W = VJ\omega_0/K = 963$ J, which is 2.6 times the kinetic energy.
+
 ## Governing equations
 
 ```math
@@ -89,7 +100,8 @@ The constants are preset 01 (5 HP, 240 V, 1750 rpm, 300 V field) of the Simscape
 3. `designStarter` picks the smallest number of sections for which $I_2$ still exceeds rated current by 10 %.
 4. `designController` calculates the gains; `simulateClosedLoop` adds the limits and anti-windup.
 5. `buildSimulinkModel` creates the same drive from basic Simulink blocks.
-6. `runReferenceMachine` runs MathWorks' DC Machine block for comparison.
+6. `simulateBraking` stops the motor by each braking method, all with the same current limit.
+7. `runReferenceMachine` runs MathWorks' DC Machine block for comparison.
 
 ### Design decisions
 
@@ -126,6 +138,7 @@ runAllTests(1, 2)
 ![Cross-check with the MathWorks machine](figures/05_cross_check.png)
 ![Simulink model](figures/06_simulink_model.png)
 ![Motor subsystem](figures/07_simulink_motor.png)
+![Braking](figures/08_braking.png)
 
 ## Numerical results
 
@@ -147,6 +160,17 @@ $V/R_a$ predicts 93 A for the direct start. The simulated peak is lower because 
 
 **Closed loop.** When rated load is applied at 1750 rpm, the speed dips by 57 rpm and is back within 1 % after 59 ms. The steady-state error is zero because of the integral term.
 
+**Braking** from 1750 rpm to 17.5 rpm without shaft load. The kinetic energy is 372 J.
+
+| Method | Time | Energy from supply |
+|---|---|---|
+| Dynamic | 340 ms | 0 |
+| Plugging | 121 ms | 931 J |
+| Regenerative, at the 42 A limit | 168 ms | 8 J returned |
+| Regenerative, at rated current | 238 ms | 165 J returned |
+
+Hard regenerative braking returns almost nothing: at 42 A the armature resistance turns nearly all the energy into heat. Halving the current recovers 44 % of the kinetic energy and takes 70 ms longer.
+
 Full output: [`results/dc_motor_results.txt`](results/dc_motor_results.txt).
 
 ## Verification and validation
@@ -159,7 +183,8 @@ Full output: [`results/dc_motor_results.txt`](results/dc_motor_results.txt).
 | Speed-loop phase margin | 67.4° by hand | 67.4° |
 | Simulink block diagram, closed loop | near zero difference | 0.012 rad/s, 0.03 A |
 | MathWorks DC Machine block, open loop | near zero difference | 0.00087 rad/s, 0.0024 A |
-| Automated tests | 18 pass | 18 pass |
+| Energy balance while braking | equal | within 0.5 J |
+| Automated tests | 27 pass | 27 pass |
 
 The differences are the largest over the whole run, not only at the end. The tests also check energy conservation during a start, the starter's current limits, and the controller's current and voltage limits.
 
@@ -171,12 +196,13 @@ These checks show that the equations are solved correctly. The model has not bee
 - No armature reaction, brush voltage drop or iron loss, so the real efficiency would be a little lower.
 - The chopper is averaged: there is no current ripple or switching loss.
 - Speed and current are measured perfectly, without noise or delay.
-- Braking and the shunt, series and compound connections are not covered.
+- Shunt, series and compound connections are not covered.
 
 ## What I learned
 
 - Back EMF is what regulates a DC motor. Without it, at standstill, only the small armature resistance limits the current.
 - Resistance control and voltage control can give the same speed at very different cost.
+- Regenerative braking saves energy only if the current is kept moderate, because copper loss grows with its square.
 - A controller tuned with linear theory can still overshoot once a limit is reached, so limits must be part of the design.
 - A check can pass for the wrong reason. An early Simulink comparison only covered the end of the run, because the log had been cut short. The comparison now fails if either run is incomplete.
 
@@ -192,9 +218,12 @@ These checks show that the equations are solved correctly. The model has not bee
 
 **Why feed back-EMF forward?** Back EMF acts as a disturbance on the current loop that grows with speed. It can be calculated from the measured speed, so it is cancelled directly.
 
+**Why must plugging be switched off at zero speed?** The supply is reversed, so the motor would accelerate in the opposite direction. A zero-speed relay disconnects it.
+
+**Why does dynamic braking fade?** Its current is proportional to back EMF, so the torque falls with speed. Friction or a mechanical brake finishes the stop.
+
 ## Possible future improvements
 
-- Add dynamic, plugging and regenerative braking.
 - Add shunt, series and compound connections.
 - Replace the averaged chopper with a switching model and study current ripple.
 - Add a magnetisation curve and compare with laboratory measurements from EEE 234.
