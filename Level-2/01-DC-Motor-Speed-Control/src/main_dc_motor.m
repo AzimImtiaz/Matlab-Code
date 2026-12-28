@@ -146,6 +146,34 @@ if license('test', 'Simulink') && license('test', 'Power_System_Blocks')
     ylabel('Speed (rpm)'); xlabel('Time (s)'); xlim([0 0.9]);
     exportFigure(fig, root, '05_cross_check.png');
 end
+
+%% 6. Braking from rated speed without shaft load
+wStop = 0.01*p.wRated;
+methods = {'dynamic', 'plugging', 'regenerative', 'regenerative'};
+gentle = c;  gentle.Imax = p.Irated;             % last case: half the current
+drives = {c, c, c, gentle};
+names = {'Dynamic', 'Plugging', 'Regenerative', 'Regenerative, rated current'};
+kinetic = p.J*p.wRated^2/2;
+fprintf('\n--- 6. Braking from 1750 rpm to 17.5 rpm, kinetic energy %.0f J ---\n', kinetic);
+fprintf('%-28s %8s %10s %9s %11s %13s\n', 'Method', 'R (ohm)', 'Time (ms)', ...
+    'Peak (A)', 'Supply (J)', 'Resistor (J)');
+fig = newFigure('Braking', [900 560]);
+tiledlayout(fig, 2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
+axW = nexttile; axI = nexttile;
+for k = 1:numel(methods)
+    b = simulateBraking(p, drives{k}, methods{k}, p.wRated, wStop);
+    fprintf('%-28s %8.2f %10.0f %9.1f %11.0f %13.0f\n', names{k}, b.Rext, ...
+        1e3*b.time, max(abs(b.ia)), b.Esupply, b.Eresistor);
+    plot(axW, 1e3*b.t, b.w*rpm);
+    plot(axI, 1e3*b.t, b.ia);
+end
+ylabel(axW, 'Speed (rpm)'); title(axW, 'Braking from rated speed, no shaft load');
+legend(axW, names, 'Box', 'off');
+yline(axI, -c.Imax, ':', 'current limit', 'Color', grey, 'FontSize', 9, ...
+    'LabelVerticalAlignment', 'bottom', 'HandleVisibility', 'off');
+ylabel(axI, 'Armature current (A)'); xlabel(axI, 'Time from start of braking (ms)');
+ylim(axI, [-50 5]); linkaxes([axW axI], 'x');
+exportFigure(fig, root, '08_braking.png');
 clear logCleaner
 
 %% Local functions

@@ -4,6 +4,8 @@ function r = simulateOpenLoop(p, segments, x0)
 %       duration [s], V [V], Rext [ohm], Tload [N m], and
 %       Iswitch  [A]  end the segment early when ia falls to this value
 %                     (NaN = run for the full duration)
+%   and optionally
+%       stopSpeed [rad/s]  end the segment when the speed falls to this value
 %   Integrating piecewise keeps the solver from stepping over a switching
 %   instant.
 if nargin < 3, x0 = [0; 0]; end
@@ -14,7 +16,9 @@ for k = 1:numel(segments)
     g = segments(k);
     opt = odeset('RelTol', 1e-8, 'AbsTol', 1e-8, 'MaxStep', 1e-3);
     if ~isnan(g.Iswitch)
-        opt = odeset(opt, 'Events', @(t, x) currentFalls(x, g.Iswitch));
+        opt = odeset(opt, 'Events', @(t, x) fallsTo(x(1), g.Iswitch));
+    elseif isfield(g, 'stopSpeed')
+        opt = odeset(opt, 'Events', @(t, x) fallsTo(x(2), g.stopSpeed));
     end
     [t, y] = ode45(@(t, x) motorDerivatives(p, x, g.V, g.Rext, g.Tload), ...
                    t0 + [0 g.duration], x, opt);
@@ -35,8 +39,8 @@ for k = 1:numel(segments)
 end
 end
 
-function [value, isTerminal, direction] = currentFalls(x, level)
-value = x(1) - level;
+function [value, isTerminal, direction] = fallsTo(signal, level)
+value = signal - level;
 isTerminal = 1;
 direction = -1;
 end
