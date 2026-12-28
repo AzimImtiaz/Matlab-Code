@@ -1,0 +1,32 @@
+LEVEL-2 PROJECT 09: SYNCHRONOUS MACHINE
+
+--- 1. 45 kVA generator, reactance from the two tests ---
+Unsaturated 0.990 ohm (0.92 pu), saturated 0.836 ohm (0.78 pu), short-circuit ratio 1.29
+Saved figure: figures/01_machine_tests.png
+
+--- 2. Regulation at rated current (%), field current in brackets (A) ---
+Power factor          EMF method         MMF method      Potier method
+0.8 lagging          72.7 (4.14)        21.0 (4.59)        23.0 (4.84)
+unity                37.3 (3.29)        12.2 (3.68)        12.7 (3.72)
+0.8 leading         -12.1 (2.11)        -9.1 (2.41)       -11.2 (2.32)
+Saved figure: figures/02_regulation.png
+
+--- 3. 80 hp motor ---
+E = 520 V: 44.02 A per phase, power factor 1.000, load angle 22.62 deg
+Lowest excitation at full load 200 V
+Plant 100 kW at 0.70 lagging plus motor, target 0.95:
+  excitation 663 V, motor supplies 48.3 kvar at power factor 0.80 leading
+  motor current 55.3 A per phase (26 % more), plant line current 232 A -> 207 A
+Saved figure: figures/03_motor_excitation.png
+
+--- 4. Salient-pole generator, xd = 1.0, xq = 0.6 per unit ---
+Rated load at 0.8 lagging: E = 1.775 pu, load angle 19.44 deg
+Maximum power 1.884 pu at 72.2 deg; round rotor 1.775 pu at 90 deg
+Without any excitation it can still deliver 0.333 pu
+Saved figure: figures/04_salient_pole.png
+
+--- 5. Sudden load, starting from 150 N m ---
+Pull-out torque with slow loading 1311 N m, with a sudden step 996 N m (equal areas)
+Step to 500 N m: load angle swings to 38.9 deg and would settle at 22.4 deg
+Largest difference from the MathWorks machine: 0.80 deg
+Saved figure: figures/05_sudden_load.png
