@@ -1,0 +1,72 @@
+LEVEL-3 PROJECT 11: MICROWAVE AND SMITH CHART ANALYZER
+
+--- 1. Line constants of two real lines ---
+Microstrip for 50 ohm on er = 3.66, h = 0.508 mm: width 1.121 mm
+Line            f GHz    R ohm/m     L nH/m     G mS/m     C pF/m             Z0 ohm      dB/m  lambda mm
+coax              0.1      1.181      235.1      0.025       98.5    48.862  -0.186j     0.110    2078.67
+coax              1.0      3.736      235.1      0.247       98.5    48.862  -0.052j     0.385     207.87
+coax             10.0     11.813      235.1      2.474       98.5    48.862  -0.010j     1.575      20.79
+microstrip        0.1      4.655      281.8      0.253      112.7    50.005  -0.568j     0.459    1774.41
+microstrip        1.0     14.722      281.8      2.532      112.7    50.000  -0.119j     1.829     177.45
+microstrip       10.0     46.554      281.8     25.320      112.7    49.999  +0.024j     9.542      17.75
+Saved figure: figures/01_line_constants.png
+
+--- 2. Loads on a 50 ohm line ---
+Load                    Gamma     VSWR    return dB     absorbed   V max at   V min at
+matched       0.000 at    0 deg    1.000          Inf      100.0 %    0.000 l    0.250 l
+100 ohm       0.333 at    0 deg    2.000         9.54       88.9 %    0.000 l    0.250 l
+25 ohm        0.333 at  180 deg    2.000         9.54       88.9 %    0.250 l    0.000 l
+100 + 50j     0.447 at   27 deg    2.618         6.99       80.0 %    0.037 l    0.287 l
+30 - 40j      0.500 at  -90 deg    3.000         6.02       75.0 %    0.375 l    0.125 l
+short         1.000 at  180 deg      Inf         0.00        0.0 %    0.250 l    0.000 l
+open          1.000 at    0 deg      Inf         0.00        0.0 %    0.000 l    0.250 l
+Saved figure: figures/02_standing_waves.png
+
+--- 3. Impedance along a line, load 100 + 50j ohm ---
+  d = 0.0000 lambda: Z =  100.00  +50.00j ohm
+  d = 0.0625 lambda: Z =  113.81  -40.24j ohm
+  d = 0.1250 lambda: Z =   50.00  -50.00j ohm
+  d = 0.1875 lambda: Z =   26.98  -28.61j ohm
+  d = 0.2500 lambda: Z =   20.00  -10.00j ohm
+  d = 0.3750 lambda: Z =   25.00  +25.00j ohm
+  d = 0.5000 lambda: Z =  100.00  +50.00j ohm
+Saved figure: figures/03_smith_chart.png
+
+--- 4. Quarter-wave transformers, 100 ohm load on 50 ohm, limit |Gamma| = 0.05 ---
+1 section                Z = 70.71                    bandwidth: theory  18.1 %, found  18.0 %
+2 sections, binomial     Z = 59.46  84.09             bandwidth: theory  49.6 %, found  49.0 %
+3 sections, binomial     Z = 54.53  70.71  91.70      bandwidth: theory  70.3 %, found  69.6 %
+3 sections, Chebyshev    Z = 57.48  70.71  86.99      bandwidth: theory 100.6 %, found 100.0 %
+Saved figure: figures/04_quarter_wave.png
+
+--- 5. Single-stub matching of 60 - 80j ohm to 50 ohm ---
+shunt   stub, solution 1: d = 0.2594, open stub 0.1550, shorted stub 0.4050 wavelengths
+shunt   stub, solution 2: d = 0.1104, open stub 0.3450, shorted stub 0.0950 wavelengths
+series  stub, solution 1: d = 0.0094, open stub 0.4050, shorted stub 0.1550 wavelengths
+series  stub, solution 2: d = 0.3604, open stub 0.0950, shorted stub 0.3450 wavelengths
+Solution 1, open  stub: bandwidth for |Gamma| < 0.2 is 8.8 %
+Solution 1, short stub: bandwidth for |Gamma| < 0.2 is 6.0 %
+Solution 2, open  stub: bandwidth for |Gamma| < 0.2 is 10.2 %
+Solution 2, short stub: bandwidth for |Gamma| < 0.2 is 19.6 %
+Saved figure: figures/05_single_stub.png
+
+--- 6. Double stub and L-section for the same load ---
+Double stub, spacing lambda/8, solution 1: b1 = +1.314, b2 = +3.380, open stubs 0.1465 and 0.2042 wavelengths
+Double stub, spacing lambda/8, solution 2: b1 = -0.114, b2 = -1.380, open stubs 0.4819 and 0.3498 wavelengths
+Load 10 ohm: Conductance 5.00 is larger than the limit 2.00 for this spacing.
+L-section for 200 - 100j on 100 ohm at 500 MHz (shunt at load):
+  solution 1: B = +0.00290 S (C = 0.92 pF), X = +122.47 ohm (L = 38.98 nH)
+  solution 2: B = -0.00690 S (L = 46.14 nH), X = -122.47 ohm (C = 2.60 pF)
+
+--- 7. Loss hides a bad load ---
+Line loss      VSWR at load  VSWR at input  matched loss dB    total loss dB
+     0 dB              3.00           3.00             0.00             0.00
+     1 dB              3.00           2.32             1.00             1.50
+     3 dB              3.00           1.67             3.00             3.97
+    10 dB              3.00           1.11            10.00            11.24
+
+--- 8. Step of 5 V, source 25 ohm, line 50 ohm, delay 2 ns ---
+RL =    50 ohm: first arrival 3.333 V, after 24 ns 3.333 V, DC value 3.333 V, largest 3.333 V
+RL =   200 ohm: first arrival 5.333 V, after 24 ns 4.444 V, DC value 4.444 V, largest 5.333 V
+RL =   Inf ohm: first arrival 6.667 V, after 24 ns 4.993 V, DC value 5.000 V, largest 6.667 V
+Saved figure: figures/06_loss_and_transients.png
