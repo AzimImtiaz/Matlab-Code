@@ -45,6 +45,7 @@ The [Second-Year (Level-2) collection](Level-2) is in progress.
 | 09 | [Synchronous Machine](Level-2/09-Synchronous-Machine) | EEE 243 | Open- and short-circuit tests, EMF, MMF and Potier regulation, V-curves, two-axis theory, equal-area criterion |
 | 10 | [Op-Amp and Active Filter Design](Level-2/10-Op-Amp-and-Active-Filters) | EEE 245 | Gain-bandwidth product, slew rate, Butterworth and Chebyshev design, Sallen-Key, tolerance yield, LTspice |
 | 11 | [Feedback Stability and Oscillators](Level-2/11-Feedback-Stability-and-Oscillators) | EEE 245 | Phase margin, Miller compensation, capacitive load, Wien-bridge oscillator, describing function, LTspice |
+| 12 | [Transformer Design Optimiser](Level-2/12-Transformer-Design-Optimiser) | EEE 240 | Output equation, stepped core, leakage reactance, complete search, lifetime cost, sensitivity |
 
 ## Running the projects
 
