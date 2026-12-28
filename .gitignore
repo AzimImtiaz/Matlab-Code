@@ -1,0 +1,25 @@
+# MATLAB
+*.asv
+*.m~
+*.autosave
+*.mex*
+octave-workspace
+
+# Simulink generated files
+slprj/
+sccprj/
+*.slxc
+*.slx.autosave
+*.slx.r20*
+*_grt_rtw/
+*_ert_rtw/
+
+# Code Analyzer / packaging
+codegen/
+*.mltbx
+*.mlappinstall
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
