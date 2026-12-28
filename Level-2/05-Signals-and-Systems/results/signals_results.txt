@@ -1,0 +1,46 @@
+LEVEL-2 PROJECT 05: SIGNALS AND SYSTEMS
+
+--- 1. Black-box tests ---
+System                     Linear   Time-invariant
+Low-pass filter               yes              yes
+Squarer                        no              yes
+Mixer, x*cos(wt)              yes               no
+Saturating amplifier           no              yes
+
+--- 2. Response to a 10 ms pulse ---
+Poles -666 +/- j666 1/s: stable, damping ratio 0.707
+Overshoot 4.32 % (theory 4.32 %)
+Largest difference, convolution and Laplace: 8.9e-06
+Saved figure: figures/01_time_domain.png
+
+--- 3. Frequency response ---
+      f (Hz)    |H| exact |H| measured
+          20       0.9998       0.9998
+          50       0.9939       0.9939
+         100       0.9138       0.9138
+         150       0.7071       0.7071
+         300       0.2425       0.2425
+         600       0.0624       0.0624
+        1200       0.0156       0.0156
+Largest difference, H(jw) and transform of h(t): 7.4e-06
+Saved figure: figures/02_frequency_domain.png
+
+--- 4. Sampling at 500 Hz with a 430 Hz interference ---
+It appears at 70 Hz, inside the 100 Hz band
+Amplitude at          40 Hz    90 Hz    70 Hz
+Without filter        1.000    0.500    0.600
+With filter           0.997    0.470    0.072
+Rate for aliases below 1 %: 1669 Hz, 8.3 x the Nyquist rate
+Saved figure: figures/03_aliasing.png
+
+--- 5. Reconstruction error, highest tone 90 Hz ---
+   fs (Hz)       Sinc (%)       Hold (%)
+       150         63.252          105.3
+       170         63.077           97.2
+       185          0.480           85.8
+       200          0.138           86.1
+       250          0.046           71.8
+       350          0.018           53.4
+       500          0.008           37.9
+      1000          0.002           19.1
+Saved figure: figures/04_reconstruction.png

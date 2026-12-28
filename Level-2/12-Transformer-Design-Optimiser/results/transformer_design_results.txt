@@ -1,0 +1,48 @@
+LEVEL-2 PROJECT 12: TRANSFORMER DESIGN OPTIMISER
+
+25 kVA, 11000 / 240 V, 50 Hz. Value of losses: A = 8.60 USD/W, B = 1.65 USD/W
+
+--- 1. Best designs out of 4.6 million, 362 thousand within all limits ---
+                                     Lowest price    Lowest cost
+Core circle (mm)                              105            125
+Window height (mm)                            275            295
+Window width (mm)                             108            136
+Turns, low voltage                             90             84
+Turns, high voltage                          4126           3850
+Conductor, low voltage (mm^2)                26.0           43.8
+Conductor, high voltage (mm^2)               0.57           1.05
+Current density, low (A/mm^2)                4.00           2.38
+Current density, high (A/mm^2)               4.00           2.17
+Flux density (T)                             1.70           1.28
+Copper (kg)                                  19.6           39.1
+Core steel (kg)                              62.1          100.9
+No-load loss (W)                               94             69
+Load loss (W)                                 793            503
+Impedance (%)                                4.39           4.00
+Efficiency at half load (%)                 97.71          98.46
+Regulation, full load 0.8 lag (%)            4.36           3.70
+Rise of a plain tank (K)                       60             31
+Extra cooling tubes (m^2)                    0.56           0.00
+Price (USD)                                   553            932
+Price + losses, 20 years (USD)               2673           2358
+Saved figure: figures/01_design_drawing.png
+Saved figure: figures/02_search.png
+
+--- 2. Leakage inductance from the field solver of Project 07 ---
+Field solver 126.7 nH/m, simple formula 137.8 (+8.8 %), with Rogowski factor 128.0 (+1.1 %)
+Saved figure: figures/03_leakage_field.png
+
+--- 3. Influence of the energy price ---
+     USD/kWh        Price   No-load loss      Load loss   Flux density   Efficiency
+        0.02      556 USD           94 W          782 W         1.70 T      97.73 %
+        0.05      659 USD           88 W          635 W         1.58 T      98.07 %
+        0.10      932 USD           69 W          503 W         1.28 T      98.46 %
+        0.20     1408 USD           52 W          384 W         1.00 T      98.83 %
+        0.40     2097 USD           40 W          298 W         0.79 T      99.09 %
+Saved figure: figures/04_performance.png
+
+--- 4. Extra lifetime cost if an assumption was wrong ---
+energy        0.15 instead of  0.10: our design costs 2.1 % more than the best one
+cCu          18.00 instead of 12.00: our design costs 1.0 % more than the best one
+cFe           6.00 instead of  4.00: our design costs 0.7 % more than the best one
+lossFactor    0.50 instead of  0.30: our design costs 2.9 % more than the best one

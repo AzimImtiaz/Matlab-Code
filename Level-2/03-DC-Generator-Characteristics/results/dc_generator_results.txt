@@ -1,0 +1,27 @@
+LEVEL-2 PROJECT 03: DC GENERATOR CHARACTERISTICS
+
+--- 1. Self-excitation at 1500 rpm ---
+Field circuit 115 ohm, critical resistance 378 ohm
+Critical speed with this field circuit: 458 rpm
+No-load operating point: If = 2.149 A, V = 247.1 V
+Rf = 115 ohm: 247.1 V after 3 s, 95 % of it at 0.48 s
+Rf = 200 ohm: 175.7 V after 3 s, 95 % of it at 0.64 s
+Rf = 415 ohm:  43.2 V after 3 s, 95 % of it at 0.78 s
+Saved figure: figures/01_build_up.png
+
+--- 2. Voltage regulation at rated load current 43.5 A ---
+Connection            No load (V)     Full (V) Regulation (%)
+Separately excited          242.5        226.6            7.0
+Shunt                       246.8        223.7           10.3
+Flat compound               248.0        248.0            0.0
+Over-compound               248.6        256.5           -3.1
+Flat compounding needs 13.7 series turns per 1000 shunt turns
+Saved figure: figures/02_load_characteristics.png
+
+--- 3. Shunt generator under overload ---
+Largest load current 127 A (2.9 x rated) at 128 V
+Steady short circuit: 5.7 A (residual voltage only; 32 A without armature reaction)
+
+--- 4. Simulink block diagram ---
+Largest build-up difference: 3.4e-13 V
+Saved figure: figures/03_simulink_model.png

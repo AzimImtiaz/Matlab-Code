@@ -1,0 +1,17 @@
+* Level-2 Project 11: Wien-bridge oscillator with diode limiter
+E1 out 0 p m 1Meg
+R1 out a 10k
+C1 a p 10n
+R2 p 0 10k
+C2 p 0 10n
+Rg m 0 10k
+Rf1 m y 18k
+Rf2 y out 3.3k
+D1 y out DX
+D2 out y DX
+.model DX D(Is=2.52n N=1.752)
+.temp 26.85
+.ic V(p)=1m
+.tran 0 40m 0 0.25u
+.options reltol=1e-6 plotwinsize=0 numdgt=15 tnom=26.85
+.end
