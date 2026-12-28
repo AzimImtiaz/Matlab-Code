@@ -38,6 +38,7 @@ The [Second-Year (Level-2) collection](Level-2) is in progress.
 | 02 | [Single-Phase Transformer Analysis](Level-2/02-Single-Phase-Transformer) | EEE 233 | Test-based equivalent circuit, regulation, efficiency, inrush current, Simulink |
 | 03 | [DC Generator Characteristics](Level-2/03-DC-Generator-Characteristics) | EEE 233 | Self-excitation, critical resistance and speed, armature reaction, compounding, Simulink |
 | 04 | [Diode Circuits and Zener-Regulated Supply](Level-2/04-Diode-Circuits) | EEE 235 | Exact diode solution, rectifiers, reservoir capacitor, Zener design, clipper, clamper, LTspice check |
+| 05 | [Signals and Systems: Convolution to Sampling](Level-2/05-Signals-and-Systems) | EEE 237 | LTI tests, convolution, Laplace, frequency response, aliasing, sampling-rate design, reconstruction |
 
 ## Running the projects
 

@@ -8,5 +8,6 @@ MATLAB and Simulink projects based on the Level-2 Term-I and Term-II EEE syllabu
 | 02 | [Single-Phase Transformer Analysis](02-Single-Phase-Transformer) | EEE 233 | Test-based equivalent circuit, regulation, efficiency, inrush current, Simulink |
 | 03 | [DC Generator Characteristics](03-DC-Generator-Characteristics) | EEE 233 | Self-excitation, critical resistance and speed, armature reaction, compounding, Simulink |
 | 04 | [Diode Circuits and Zener-Regulated Supply](04-Diode-Circuits) | EEE 235 | Exact diode solution, rectifiers, reservoir capacitor, Zener design, clipper, clamper, LTspice check |
+| 05 | [Signals and Systems: Convolution to Sampling](05-Signals-and-Systems) | EEE 237 | LTI tests, convolution, Laplace, frequency response, aliasing, sampling-rate design, reconstruction |
 
 Each project has a README, code in `src/`, automated tests in `tests/`, and generated output in `figures/` and `results/`. The plotting and logging helpers are shared with Level-1 (`Level-1/common`).
