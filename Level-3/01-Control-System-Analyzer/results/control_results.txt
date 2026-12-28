@@ -1,0 +1,73 @@
+LEVEL-3 PROJECT 01: CONTROL SYSTEM DESIGN AND STABILITY ANALYZER
+
+--- 1. Models and time response ---
+Series RLC, 20 ohm, 10 mH, 10 uF: wn = 3162 rad/s, zeta = 0.316
+  overshoot 35.09 % (formula 35.09 %), settling 0.003536 s (4/(zeta wn) = 0.004 s)
+Mass-spring-damper, 2 kg, 4 N s/m, 200 N/m: wn = 10 rad/s, zeta = 0.100
+  overshoot 72.92 % (formula 72.92 %), settling 3.838 s (4/(zeta wn) = 4 s)
+
+Third pole at a multiple of the dominant real part (zeta = 0.5):
+   2 x: overshoot 8.1 %, settling 6.64 s
+   5 x: overshoot 14.8 %, settling 8.38 s
+  10 x: overshoot 15.9 %, settling 8.26 s
+  two poles only: overshoot 16.3 %, settling 8.08 s
+Saved figure: figures/01_time_response.png
+
+--- 2. Signal flow graph of the position servo ---
+Forward path: reference > error > voltage > net voltage > current > speed > angle
+Loop:         error > voltage > net voltage > current > speed > angle > error
+Loop:         net voltage > current > speed > net voltage
+Mason against block-diagram reduction: largest relative difference 4.6e-16
+Saved figure: figures/02_signal_flow_graph.png
+
+--- 3. Stability of the servo with proportional control ---
+Open-loop poles: 0.00, -6.86, -393.64 rad/s
+Routh: stable for 0 < K < 21.627 V/rad, oscillation at 51.96 rad/s
+By hand:  K < 21.627 V/rad at 51.96 rad/s
+Bode (K = 1): gain margin 26.70 dB = factor 21.627 at 51.96 rad/s, phase margin 32.2 deg
+First column of the Routh array at 1.5 Ku: 1, 3.41, -0.0978, 1 -> 2 right-half-plane poles
+Root locus: centroid -133.5 rad/s, asymptotes 60, 180, 300 deg, breakaway at -3.41 rad/s (K = 0.092)
+Saved figure: figures/03_root_locus.png
+K =  5.41: phase margin   11.2 deg, encirclements N = 0, P = 0, unstable poles Z = 0
+K = 21.63: phase margin   -0.0 deg, encirclements N = 0, P = 0, unstable poles Z = 0
+K = 32.44: phase margin   -3.0 deg, encirclements N = 2, P = 0, unstable poles Z = 2
+Saved figure: figures/04_bode_nyquist.png
+
+--- 4. Lead and lag for a velocity constant of 100 1/s (K = 5.40) and 50 deg ---
+Lead: ratio 6.27, T = 0.009726 s;  lag: ratio 18.05, T = 2.173 s
+Gain only  phase margin  11.2 deg at  25.7 rad/s, overshoot  73.3 %, settling 1.477 s
+Lead       phase margin  50.0 deg at  41.1 rad/s, overshoot  22.3 %, settling 0.145 s
+Lag        phase margin  50.0 deg at   4.6 rad/s, overshoot  22.1 %, settling 3.101 s
+Saved figure: figures/05_lead_lag.png
+
+--- 5. Controller types: 1 rad step, then 0.1 N m load at 0.6 s ---
+Controller            Kp      Ki      Kd     PM     Ms Overshoot     Rise Settling  Load dip      ITAE
+                   V/rad V/rad/s V s/rad    deg                %       ms       ms      mrad   mrad s2
+P                  10.81     0.0   0.000    5.3  11.05      86.2     28.9    > 600    1005.8    130.08
+PI                  9.73    96.6   0.000   -9.8   5.85     355.3     27.6 unstable    5883.8    997.12
+PD                 17.30     0.0   0.262   37.2   1.60      27.0     29.3    210.5     294.2     43.64
+PID                12.98   214.6   0.196   15.6   3.80      80.2     26.8    > 600     369.6     31.44
+Saved figure: figures/06_controller_types.png
+
+--- 6. Tuning methods (optimiser limits: Ms 1.7, overshoot 10 %, noise gain 652 V/rad) ---
+Cost at the start and end of each search: 6.030 > 0.716, 30.696 > 0.717, 195.710 > 0.715
+Controller            Kp      Ki      Kd     PM     Ms Overshoot     Rise Settling  Load dip      ITAE
+                   V/rad V/rad/s V s/rad    deg                %       ms       ms      mrad   mrad s2
+Ziegler-Nichols    12.98   214.6   0.196   15.6   3.80      80.2     26.8    > 600     369.6     31.44
+Tyreus-Luyben       9.83    37.0   0.189   36.4   1.62      39.1     37.2    359.6     468.4     26.73
+SIMC               16.45    83.7   0.620   60.5   1.26      15.0     47.6    474.4     199.6     16.92
+Optimised          31.75    84.5   0.620   47.5   1.37      10.0     26.9    354.7     119.9     12.10
+Saved figure: figures/07_tuning_methods.png
+
+--- 7. Other operating conditions ---
+                       inertia x 3       5 Hz ripple            encoder      0.05 rad step
+Controller           overshoot (%)      error (mrad)    chatter (V rms)      overshoot (%)
+Ziegler-Nichols              255.9            416.47              0.064               80.2
+Tyreus-Luyben                 73.0            329.83              0.035               39.1
+SIMC                          38.5            104.14              0.068               15.0
+Optimised                     37.8             72.03              0.068               11.1
+Saved figure: figures/08_robustness.png
+
+--- 8. Largest difference between this code and Simulink ---
+Angle 8.4e-05 rad, current 1.5e-02 A
+Saved figure: figures/09_simulink_model.png
