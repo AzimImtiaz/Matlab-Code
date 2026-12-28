@@ -1,0 +1,41 @@
+LEVEL-2 PROJECT 10: OP-AMP AND ACTIVE FILTER DESIGN
+
+--- 1. Op-amp limits ---
+Type        Bandwidth, gain 1  Bandwidth, gain 100   Undistorted 10 V peak to
+741                  1000 kHz               10 kHz                    8.0 kHz
+TL07x                3000 kHz               30 kHz                  206.9 kHz
+741 follower, 10 V peak at 20 kHz: output peak 6.20 V; LTspice differs by at most 0.83 mV
+Saved figure: figures/01_op_amp_limits.png
+
+--- 2. Filter: within 1.0 dB up to 3.4 kHz, 40 dB down at 10 kHz ---
+Butterworth, order 6, 3 op-amps
+   f0 (Hz)        Q  R1 (kohm)  R2 (kohm)  C1 (nF)  C2 (nF)
+      4337    0.518      47.50      23.70      1.2      1.0
+      4337    0.707      34.00      18.20      2.2      1.0
+      4337    1.932      10.20       8.87     15.0      1.0
+  passband -0.26 to 0.00 dB, at 10 kHz -43.7 dB
+Chebyshev, order 4, 2 op-amps
+   f0 (Hz)        Q  R1 (kohm)  R2 (kohm)  C1 (nF)  C2 (nF)
+      2030    0.705      73.20      38.30      2.2      1.0
+      3506    2.941      10.20       5.11     39.0      1.0
+  passband -0.10 to 0.47 dB, at 10 kHz -44.8 dB
+Saved figure: figures/02_filter_design.png
+
+--- 3. Time domain ---
+Butterworth  overshoot 14.3 %, delay 142 us at low frequency, up to 206 us in the passband
+Chebyshev    overshoot 18.1 %, delay 127 us at low frequency, up to 314 us in the passband
+Saved figure: figures/03_time_domain.png
+
+--- 4. Real op-amps ---
+Filter       Type    at 3.4 kHz (dB)   at 10 kHz (dB)   at 10 MHz (dB)   LTspice (dB)
+Butterworth  741               -0.12           -44.03           -152.3        4.9e-06
+Butterworth  TL07x             -0.21           -43.84           -140.1        4.9e-06
+Chebyshev    741                0.08           -45.11           -102.8        4.9e-06
+Chebyshev    TL07x              0.02           -44.88            -94.8        4.9e-06
+Saved figure: figures/04_real_op_amps.png
+
+--- 5. Yield of 2000 units, 1 % resistors ---
+Capacitors         10 %        5 %        2 %
+Butterworth      80.7 %     98.9 %    100.0 %
+Chebyshev        51.2 %     87.2 %    100.0 %
+Saved figure: figures/05_tolerance.png

@@ -1,0 +1,8 @@
+* Level-2 Project 10: 741-type follower, 10 V peak at 20 kHz, slew rate 0.5 V/us
+Vin in 0 SIN(0 10 20k)
+B1 0 out I=1n*0.5Meg*tanh(6.283185307179586*1Meg*(V(in)-V(out))/0.5Meg)
+C1 out 0 1n
+.ic V(out)=0
+.tran 0 200u 0 50n
+.options reltol=1e-6 plotwinsize=0 numdgt=15
+.end
