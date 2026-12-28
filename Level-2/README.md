@@ -6,5 +6,6 @@ MATLAB and Simulink projects based on the Level-2 Term-I and Term-II EEE syllabu
 |---|---|---|---|
 | 01 | [DC Motor Modelling and Speed Control](01-DC-Motor-Speed-Control) | EEE 233 | State equations, starter design, cascaded PI control, braking, Simulink |
 | 02 | [Single-Phase Transformer Analysis](02-Single-Phase-Transformer) | EEE 233 | Test-based equivalent circuit, regulation, efficiency, inrush current, Simulink |
+| 03 | [DC Generator Characteristics](03-DC-Generator-Characteristics) | EEE 233 | Self-excitation, critical resistance and speed, armature reaction, compounding, Simulink |
 
 Each project has a README, code in `src/`, automated tests in `tests/`, and generated output in `figures/` and `results/`. The plotting and logging helpers are shared with Level-1 (`Level-1/common`).
