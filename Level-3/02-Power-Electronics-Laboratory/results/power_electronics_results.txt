@@ -1,0 +1,62 @@
+LEVEL-3 PROJECT 02: POWER ELECTRONICS CONVERTER LABORATORY
+
+--- 1. Devices ---
+On-state voltage of MOSFET and IGBT is equal at 12.0 A
+At 20 A and 50 % duty the MOSFET has less loss above 6.2 kHz
+Thyristor on 100 V, 20 ohm, 0.1 H: gate pulse must last at least 154 us
+Saved figure: figures/01_devices.png
+Saved figure: figures/02_dc_dc_circuits.png
+
+--- 2. DC-DC converters at D = 0.4 (24 V, 10 ohm, 100 kHz) ---
+Converter    Vo ideal   Vo real   di ideal    di real   dv ideal    dv real      Eff.  Eff. sw.
+                    V         V          A          A         mV         mV         %         %
+Buck             9.60      9.23      0.576      0.588        7.2        7.3      96.1      95.4
+Boost           40.00     38.70      0.960      0.939      160.0      154.8      96.8      96.3
+Buck-boost      16.00     15.19      0.960      0.952       64.0       60.7      94.9      93.7
+Cuk             16.00     15.28      0.960      0.955       12.0       11.9      95.5      94.3
+SEPIC           16.00     15.28      0.960      0.955       64.0       61.1      95.5      94.3
+Saved figure: figures/03_dc_dc_waveforms.png
+Boost: largest real gain 5.6 at D = 0.900; the ideal formula has no limit
+Buck with 100 ohm: critical inductance 300 uH > 100 uH, so DCM, Vo = 13.84 V instead of 9.60 V
+Saved figure: figures/04_gain_efficiency_modes.png
+
+--- 3. Loss breakdown at 24 V output, 57.6 W (24 V input, buck: 12 V) ---
+Buck        D = 0.514, Vo = 12.0 V: inductor 0.07, MOSFET 0.02, diode 0.31, switching 0.09 W, efficiency 96.7 %
+Boost       D = 0.521, Vo = 48.0 V: inductor 5.02, MOSFET 1.57, diode 3.36, switching 1.46 W, efficiency 95.3 %
+Buck-boost  D = 0.513, Vo = 24.0 V: inductor 1.22, MOSFET 0.38, diode 1.44, switching 0.72 W, efficiency 93.9 %
+Cuk         D = 0.510, Vo = 24.0 V: inductor 0.61, MOSFET 0.38, diode 1.44, switching 0.71 W, efficiency 94.8 %
+SEPIC       D = 0.510, Vo = 24.0 V: inductor 0.61, MOSFET 0.38, diode 1.44, switching 0.71 W, efficiency 94.8 %
+
+--- 4. Start-up against Simscape Electrical, 3 ms, D = 0.4 ---
+Buck   largest voltage difference 0.018 V of 16.3 V peak
+Boost  largest voltage difference 0.002 V of 63.4 V peak
+Saved figure: figures/05_simscape_check.png
+
+--- 5. Rectifiers: 230 V single-phase, 400 V three-phase, 10 ohm + 100 mH ---
+Bridge                    alpha    Vo (V)    Theory   Io (A)  THD (%)       PF
+Single-phase, full            0     207.1     207.1    20.71     45.7    0.903
+Single-phase, full           30     179.3     179.3    17.93     35.8    0.785
+Single-phase, full           60     103.5     103.5    10.35     18.3    0.467
+Single-phase, half            0     207.1     207.1    20.71     45.7    0.903
+Single-phase, half           30     193.2     193.2    19.32     27.1    0.911
+Single-phase, half           60     155.3     155.3    15.53     27.8    0.799
+Three-phase, full             0     540.2     540.2    54.02     29.7    0.955
+Three-phase, full            30     467.8     467.8    46.78     29.6    0.827
+Three-phase, full            60     270.1     270.1    27.01     29.6    0.478
+Three-phase, half             0     540.2     540.2    54.02     29.7    0.955
+Three-phase, half            30     504.0     504.0    50.40     40.8    0.891
+Three-phase, half            60     405.1     405.1    40.51     65.7    0.717
+Saved figure: figures/06_rectifier_waveforms.png
+Saved figure: figures/07_rectifier_control.png
+
+--- 6. Inverters: 400 V DC, 10 ohm + 20 mH, 50 Hz, m = 0.8, mf = 21 ---
+Inverter                     V1 rms (V)   Theory (V)  THD v (%)  THD i (%)     P (W)
+Single-phase square wave          360.1        360.1       48.1      20.41      9686
+Single-phase PWM, bipolar         226.3        226.3      141.3      10.27      3709
+Single-phase PWM, unipolar        226.2        226.3       72.4       2.83      3673
+Three-phase six-step              180.1        180.1       30.8       8.37      7023
+Three-phase PWM                   113.1        113.1       86.9       4.50      2759
+Saved figure: figures/08_inverters.png
+Saved figure: figures/09_inverter_control.png
+
+Load inductance and current THD (bipolar PWM): 0 mH: 141.3 %  5 mH: 33.9 %  20 mH: 10.3 %  
