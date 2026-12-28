@@ -36,6 +36,7 @@ The [Second-Year (Level-2) collection](Level-2) is in progress.
 |---|---|---|---|
 | 01 | [DC Motor Modelling and Speed Control](Level-2/01-DC-Motor-Speed-Control) | EEE 233 | State equations, starter design, cascaded PI control, braking, Simulink |
 | 02 | [Single-Phase Transformer Analysis](Level-2/02-Single-Phase-Transformer) | EEE 233 | Test-based equivalent circuit, regulation, efficiency, inrush current, Simulink |
+| 03 | [DC Generator Characteristics](Level-2/03-DC-Generator-Characteristics) | EEE 233 | Self-excitation, critical resistance and speed, armature reaction, compounding, Simulink |
 
 ## Running the projects
 

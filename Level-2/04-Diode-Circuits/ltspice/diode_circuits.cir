@@ -1,0 +1,44 @@
+* Level-2 Project 04: reference simulation of all diode circuits
+.model DR D(Is=5n N=1.8)
+.model DZ D(Ron=1 Vfwd=0.7 Vrev=4.757 Rrev=7)
+* 1. Half-wave rectifier, resistive load
+V1 h1 0 SINE(0 16.970562748 50)
+R1 h1 h2 0.5
+D1 h2 hout DR
+R2 hout 0 100
+* 2. Bridge rectifier, resistive load
+V2 b1 b2 SINE(0 16.970562748 50)
+R3 b1 b3 0.5
+D2 b3 bout DR
+D3 b2 bout DR
+D4 0 b3 DR
+D5 0 b2 DR
+R4 bout 0 100
+* 3. Bridge, reservoir capacitor and Zener regulator at full load
+V3 s1 s2 SINE(0 16.970562748 50)
+R5 s1 s3 0.5
+D6 s3 cap DR
+D7 s2 cap DR
+D8 0 s3 DR
+D9 0 s2 DR
+C1 cap 0 470u
+R6 cap reg 150
+D10 0 reg DZ
+R7 reg 0 125
+* 4. Two-sided clipper
+V4 k1 0 SINE(0 10 50)
+R8 k1 kout 1k
+D11 kout k2 DR
+V5 k2 0 5
+D12 k3 kout DR
+V6 k3 0 -3
+* 5. Clamper
+V7 m1 0 SINE(0 5 50)
+R9 m1 m2 50
+C2 m2 mout 10u
+D13 0 mout DR
+R10 mout 0 100k
+.options reltol=1e-5 plotwinsize=0 numdgt=15
+.tran 0 200m 0 5u
+.save V(hout) V(bout) V(cap) V(reg) V(kout) V(mout)
+.end
