@@ -1,0 +1,37 @@
+PROJECT 10: ENGINEERING DATA ANALYSIS AND CURVE FITTING
+All data are SYNTHETIC: a known law plus random noise (seed 42).
+
+--- 1. Linear regression: resistor V-I data ---
+I = 1.526795e-04 + 9.981804e-03*V (A)
+Estimated R = 100.182 ohm, true R = 100 ohm, error 0.182 %
+RMSE = 0.7068 mA, R^2 = 0.999397 (noise added: 0.8 mA RMS)
+Saved figure: figures/01_linear_regression.png
+
+--- 2. Polynomial regression: wire resistance against temperature ---
+ Degree     Train RMSE      Test RMSE    Train R^2    RMSE to truth
+      1        0.43929        0.42202     0.993048          0.42950
+      2        0.04647        0.05337     0.999922          0.00669
+      3        0.04287        0.05568     0.999934          0.01820
+      4        0.04286        0.05619     0.999934          0.01819
+      5        0.04254        0.05696     0.999935          0.01941
+      6        0.04237        0.05927     0.999935          0.01987
+      7        0.04019        0.06292     0.999942          0.02310
+      8        0.03780        0.06835     0.999949          0.02754
+Quadratic, all data: R = 9.98450 + 4.00820e-02*T + 6.01525e-05*T^2 ohm
+True law:            R = 10.00000 + 4.00000e-02*T + 6.00000e-05*T^2 ohm
+RMSE = 0.04745 ohm, R^2 = 0.999917
+Condition number of X'X: 1.35e+10 raw, 1.29e+01 after scaling
+Saved figure: figures/02_polynomial_regression.png
+
+--- 3. Interpolating v(t) = 5(1 - exp(-t/2)) from 5 points ---
+Divided differences: [0 1.96735 -0.387045 0.0507635 -0.00499347]
+v(2.5): Lagrange 3.56680978, Newton 3.56680978, exact 3.56747602
+Largest Lagrange-Newton difference: 1.78e-15
+Largest interpolation error on 0..4: 2.0682e-03 V
+Extrapolated v(8) = 2.7317 V, exact 4.9084 V
+
+--- 4. Runge's function 1/(1 + 25x^2), equally spaced points ---
+ 5 points: largest error 0.4384
+ 9 points: largest error 1.0452
+13 points: largest error 3.6630
+Saved figure: figures/03_interpolation.png
