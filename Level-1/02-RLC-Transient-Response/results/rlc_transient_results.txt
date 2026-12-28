@@ -1,0 +1,45 @@
+PROJECT 02: RLC CIRCUIT TRANSIENT RESPONSE SIMULATOR
+
+--- 1. RC circuit: R = 1 kohm, C = 1 uF, Vs = 10 V ---
+Time constant: 1.0000 ms
+   t/tau   Charging (V)   Discharging (V)
+       0         0.0000           10.0000
+       1         6.3212            3.6788
+       2         8.6466            1.3534
+       3         9.5021            0.4979
+       4         9.8168            0.1832
+       5         9.9326            0.0674
+Saved figure: figures/01_rc_response.png
+
+--- 2. RL circuit: R = 100 ohm, L = 0.1 H, Vs = 10 V ---
+Time constant: 1.0000 ms, final current: 0.1000 A
+Current after one time constant: 63.2121 mA
+Saved figure: figures/02_rl_response.png
+
+--- 3. Series RLC: L = 10 mH, C = 1 uF, critical R = 2*sqrt(L/C) = 200.0 ohm ---
+     R     omega0      alpha     zeta Type                 Overshoot (%)  RK4 error (V)
+    40    10000.0     2000.0    0.200 underdamped                 52.662       1.53e-09
+   200    10000.0    10000.0    1.000 critically damped            0.000       9.70e-10
+   500    10000.0    25000.0    2.500 overdamped                   0.000       7.66e-09
+Theoretical overshoot for zeta = 0.2: 52.662 %
+Saved figure: figures/03_series_rlc_step.png
+Saved figure: figures/04_series_rlc_natural.png
+
+--- 4. Parallel RLC: L = 10 mH, C = 1 uF, critical R = sqrt(L/C)/2 = 50.0 ohm ---
+R = 250 ohm: zeta = 0.200 (underdamped), RK4 error 1.53e-11 A
+R =  50 ohm: zeta = 1.000 (critically damped), RK4 error 9.70e-12 A
+R =  20 ohm: zeta = 2.500 (overdamped), RK4 error 7.66e-11 A
+Saved figure: figures/05_parallel_rlc_step.png
+
+--- 5. RK4 convergence, R = 40 ohm, final time 1 ms ---
+h =  20.000 us: maximum error = 2.548e-04 V
+h =  10.000 us: maximum error = 1.561e-05 V
+h =   5.000 us: maximum error = 9.656e-07 V
+h =   2.500 us: maximum error = 6.006e-08 V
+h =   1.250 us: maximum error = 3.744e-09 V
+Observed order between the two smallest steps: 4.004 (theory 4)
+
+--- 6. Simulink cross-check, R = 40 ohm ---
+Maximum difference between Simulink and exact solution: 1.56e-09 V
+Saved figure: figures/06_numerical_checks.png
+Saved figure: figures/07_simulink_model.png

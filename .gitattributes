@@ -1,0 +1,6 @@
+*.m    text
+*.md   text
+*.csv  text
+*.txt  text
+*.slx  binary
+*.png  binary

@@ -16,6 +16,8 @@ grid on;
 xlabel('Frequency(Hz)');
 ylabel('Gain(dB)');
 title('Frequency Response of RLC Band Stop Filter');
-xline(fc+200,'r',LineWidth=1);
-xline(fc-200,'r',LineWidth=1);
+% -3 dB bandwidth of a series RLC notch: BW = R/(2*pi*L) = 800 Hz
+BW=R/(2*pi*L);
+xline(fc+BW/2,'r',LineWidth=1);
+xline(fc-BW/2,'r',LineWidth=1);
 yline(-3,'r',LineWidth=1);

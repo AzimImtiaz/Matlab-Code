@@ -1,0 +1,25 @@
+PROJECT 07: ELECTROMAGNETIC FIELD VISUALIZATION
+Saved figure: figures/01_electric_field_maps.png
+
+--- 2. How field strength falls with distance ---
+Point charge 1 nC: E(1 m) = 8.9876 V/m, log-log slope -2.0000 (theory -2)
+Dipole, 1 cm apart: log-log slope -3.0000 (theory -3 far away)
+Long wire, 10 A:   B(1 m) = 2.0000 uT, log-log slope -1.0000 (theory -1)
+Saved figure: figures/02_field_vs_distance.png
+
+--- 3. Gauss's law, sphere of radius 0.1 m ---
+Charges +1, -2, +3 nC inside: flux = 225.879759 V m, Q/eps0 = 225.881813 V m
+One +1 nC charge outside:      flux = -3.01e-05 V m (theory 0)
+Saved figure: figures/03_dipole_3d.png
+Saved figure: figures/04_wire_magnetic_field.png
+
+--- 4. Straight wire, 10 A, 5 cm away ---
+Infinite wire: 40.000000 uT
+2 m wire: Biot-Savart 39.950094 uT, exact finite-wire formula 39.950094 uT
+
+--- 5. Solenoid: 100 turns, 20 cm long, 2 cm radius, 2 A ---
+Ideal long solenoid mu0*n*I: 1.256637 mT
+Centre: Biot-Savart 1.233426 mT, finite-coil formula 1.232234 mT
+End:    Biot-Savart 0.625781 mT, finite-coil formula 0.625200 mT
+Largest axis difference: 0.105 % of the centre field
+Saved figure: figures/05_solenoid.png

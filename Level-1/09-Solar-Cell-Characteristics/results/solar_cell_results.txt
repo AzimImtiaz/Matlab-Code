@@ -1,0 +1,38 @@
+PROJECT 09: SOLAR CELL I-V AND P-V CHARACTERISTICS
+Engineering extension of PHY 121. Parameters are illustrative, not measured.
+
+--- 1. Reference conditions: 1000 W/m^2, 25 degC ---
+Iph = 9.00360 A, I0 = 1.6517e-08 A, n*Vt = 0.03083 V
+ Condition   Isc (A)   Voc (V)   Vmp (V)   Imp (A)   Pmp (W)       FF
+ Reference    9.0000    0.6200    0.5005    8.3987    4.2037   0.7533
+Largest model-equation residual on the curve: 3.09e-14 A
+At the maximum: dI/dV = -16.7801, -I/V = -16.7801 (equal when dP/dV = 0)
+Saved figure: figures/01_reference_curves.png
+
+--- 2. Irradiance variation at 25 degC ---
+ Condition   Isc (A)   Voc (V)   Vmp (V)   Imp (A)   Pmp (W)       FF
+ 1000 W/m2    9.0000    0.6200    0.5005    8.3987    4.2037   0.7533
+  800 W/m2    7.2000    0.6131    0.4999    6.7156    3.3572   0.7606
+  600 W/m2    5.4000    0.6041    0.4974    5.0286    2.5012   0.7667
+  400 W/m2    3.6000    0.5915    0.4913    3.3387    1.6404   0.7704
+  200 W/m2    1.8000    0.5696    0.4764    1.6474    0.7848   0.7654
+Voc change from 1000 to 200 W/m^2: 0.0504 V, n*Vt*ln(5) = 0.0496 V
+Saved figure: figures/02_irradiance.png
+
+--- 3. Temperature variation at 1000 W/m^2 ---
+ Condition   Isc (A)   Voc (V)   Vmp (V)   Imp (A)   Pmp (W)       FF
+    0 degC    8.8875    0.6690    0.5516    8.3786    4.6220   0.7774
+   25 degC    9.0000    0.6200    0.5005    8.3987    4.2037   0.7533
+   50 degC    9.1125    0.5704    0.4499    8.3970    3.7775   0.7267
+   75 degC    9.2249    0.5203    0.3999    8.3668    3.3455   0.6970
+Average slopes, 25 to 75 degC: Voc -1.993 mV/K, Pmp -0.408 %/K
+Saved figure: figures/03_temperature.png
+
+--- 4. Effect of series and shunt resistance on fill factor ---
+Rs =    0 mohm, Rsh = 10 ohm: FF = 0.8040, Pmp = 4.4862 W
+Rs =    4 mohm, Rsh = 10 ohm: FF = 0.7533, Pmp = 4.2037 W
+Rs =   10 mohm, Rsh = 10 ohm: FF = 0.6789, Pmp = 3.7883 W
+Rs = 4 mohm, Rsh = 10.0 ohm: FF = 0.7533, Pmp = 4.2037 W
+Rs = 4 mohm, Rsh =  1.0 ohm: FF = 0.7185, Pmp = 4.0091 W
+Rs = 4 mohm, Rsh =  0.3 ohm: FF = 0.6275, Pmp = 3.5015 W
+Saved figure: figures/04_parasitic_resistances.png
