@@ -14,5 +14,6 @@ MATLAB and Simulink projects based on the Level-2 Term-I and Term-II EEE syllabu
 | 08 | [Three-Phase Induction Motor](08-Three-Phase-Induction-Motor) | EEE 243 | Equivalent circuit, pull-out torque, standard tests, starting, V/f control, two-axis transient |
 | 09 | [Synchronous Machine](09-Synchronous-Machine) | EEE 243 | Open- and short-circuit tests, EMF, MMF and Potier regulation, V-curves, two-axis theory, equal-area criterion |
 | 10 | [Op-Amp and Active Filter Design](10-Op-Amp-and-Active-Filters) | EEE 245 | Gain-bandwidth product, slew rate, Butterworth and Chebyshev design, Sallen-Key, tolerance yield, LTspice |
+| 11 | [Feedback Stability and Oscillators](11-Feedback-Stability-and-Oscillators) | EEE 245 | Phase margin, Miller compensation, capacitive load, Wien-bridge oscillator, describing function, LTspice |
 
 Each project has a README, code in `src/`, automated tests in `tests/`, and generated output in `figures/` and `results/`. The plotting and logging helpers are shared with Level-1 (`Level-1/common`).
