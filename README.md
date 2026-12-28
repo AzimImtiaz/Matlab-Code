@@ -41,6 +41,7 @@ The [Second-Year (Level-2) collection](Level-2) is in progress.
 | 05 | [Signals and Systems: Convolution to Sampling](Level-2/05-Signals-and-Systems) | EEE 237 | LTI tests, convolution, Laplace, frequency response, aliasing, sampling-rate design, reconstruction |
 | 06 | [AM Communication System with Noise](Level-2/06-AM-Communication-System) | EEE 237 | AM, DSB, SSB, coherent and envelope detection, diode detector design, output SNR, threshold |
 | 07 | [Electrostatic Field Solver](Level-2/07-Electrostatic-Field-Solver) | EEE 241 | Laplace and Poisson equations, finite volumes, SOR, capacitance, fringing field, method of moments |
+| 08 | [Three-Phase Induction Motor](Level-2/08-Three-Phase-Induction-Motor) | EEE 243 | Equivalent circuit, pull-out torque, standard tests, starting, V/f control, two-axis transient |
 
 ## Running the projects
 
