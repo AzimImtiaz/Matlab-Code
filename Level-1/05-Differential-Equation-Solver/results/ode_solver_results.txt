@@ -1,0 +1,41 @@
+PROJECT 05: DIFFERENTIAL EQUATION SOLVER
+
+--- 1. First order: y' + 2y = sin(t), y(0) = 1, h = 0.4 ---
+     t        Exact        Euler Modified Euler          RK4
+   0.0     1.000000     1.000000     1.000000     1.000000
+   0.4     0.510750     0.200000     0.597884     0.513720
+   0.8     0.389877     0.195767     0.469947     0.392453
+   1.2     0.409206     0.326096     0.459475     0.410754
+   1.6     0.454584     0.438035     0.476123     0.455242
+   2.0     0.468927     0.487436     0.469426     0.468981
+Saved figure: figures/01_first_order.png
+
+--- 2. Second order: y'' + 2y' + 5y = 10 from rest, h = 0.2 ---
+Euler           maximum error = 5.7637e-01
+Modified Euler  maximum error = 6.0526e-02
+RK4             maximum error = 6.3565e-04
+Saved figure: figures/02_second_order.png
+
+--- 3. Coupled system, x(0) = [2 0], RK4 with h = 0.1 ---
+Maximum error: 3.194e-05
+Saved figure: figures/03_coupled_system.png
+
+--- 4. Maximum error for problem 1 against step size ---
+        h          Euler   Modified Euler            RK4
+  0.40000     3.1075e-01       8.7134e-02     2.9700e-03
+  0.20000     1.1102e-01       1.6022e-02     1.3139e-04
+  0.10000     4.9619e-02       3.4525e-03     7.0067e-06
+  0.05000     2.3695e-02       7.9806e-04     4.0158e-07
+  0.02500     1.1595e-02       1.9200e-04     2.4071e-08
+  0.01250     5.7331e-03       4.7084e-05     1.4723e-09
+Observed order: 1.016, 2.028, 4.031 (theory 1, 2, 4)
+Saved figure: figures/04_order_of_accuracy.png
+
+--- 5. Stability of y' = -10y ---
+Largest stable step: Euler 0.2000, modified Euler 0.2000, RK4 0.2785
+       h          Euler   Modified Euler            RK4   (value at t = 3, exact 9.4e-14)
+    0.05      8.674e-19        5.660e-13      9.583e-14
+    0.15      9.537e-07        8.272e-05      5.460e-12
+    0.25      1.297e+02        3.390e+02      5.526e-03
+    0.30      1.024e+03        9.537e+03      2.416e+01
+Saved figure: figures/05_stability.png
