@@ -1,0 +1,60 @@
+LEVEL-3 PROJECT 03: SOLAR PV MPPT AND POWER CONVERSION
+
+--- 1. KC200GT single-diode model ---
+Rs = 0.2308 ohm, Rsh = 597.4 ohm, Iph = 8.2132 A, I0 = 9.763e-08 A
+Villalva et al. (2009): Rs = 0.221 ohm, Rsh = 415.4 ohm
+Maximum power 200.14 W at 26.30 V (data sheet: 200.14 W at 26.3 V)
+ 0 degC: Voc 35.98 V, Pmax 224.7 W
+25 degC: Voc 32.90 V, Pmax 200.1 W
+50 degC: Voc 29.82 V, Pmax 175.7 W
+75 degC: Voc 26.75 V, Pmax 151.3 W
+Saved figure: figures/01_module_curves.png
+
+--- 2. Partial shading, four modules in series ---
+1000 / 1000 / 1000 / 1000 W/m^2: peaks 801 W, sum of single modules 801 W
+1000 / 1000 / 500 / 200  W/m^2: peaks 391, 337, 185 W, sum of single modules 535 W
+1000 / 700 / 400 / 200   W/m^2: peaks 186, 294, 268, 182 W, sum of single modules 454 W
+Saved figure: figures/02_partial_shading.png
+
+--- 3. Converter at D = 0.47 ---
+Mean PV voltage: switching 107.34 V, averaged 107.34 V;  mean inductor current: 7.434 A, 7.434 A
+Ripple: PV voltage 0.17 V, inductor current 1.25 A (formula V D T/L = 1.26 A)
+Saved figure: figures/03_switching.png
+
+--- 4. Energy from the string relative to the available energy (%) ---
+Tracker                        steps      ramp  temperature   shading
+P&O                            91.60     96.57        95.23     67.58
+Incremental conductance        91.60     96.27        95.29     67.56
+Particle swarm + P&O           89.57     97.16        95.34     90.67
+
+Intervals of the step profile and of the shading profile:
+Tracker                    Interval               Settling (s)   Ripple (%)  Final (%)   Energy (%)
+P&O                        start to 1000 W/m^2            0.32         0.62      99.86        81.85
+Incremental conductance    start to 1000 W/m^2            0.32         0.48      99.81        81.84
+Particle swarm + P&O       start to 1000 W/m^2            0.64         0.61      99.86        83.35
+P&O                        1000 to 400 W/m^2              0.00         1.04      99.85        99.78
+Incremental conductance    1000 to 400 W/m^2              0.00         0.70      99.93        99.81
+Particle swarm + P&O       1000 to 400 W/m^2              0.92        12.73      99.05        86.21
+P&O                        400 to 800 W/m^2               0.00         0.76      99.84        99.84
+Incremental conductance    400 to 800 W/m^2               0.00         1.41      99.82        99.85
+Particle swarm + P&O       400 to 800 W/m^2               0.22         0.96      99.85        99.01
+P&O                        uniform                        0.32         0.62      99.86        87.85
+Incremental conductance    uniform                        0.32         1.34      99.73        87.83
+Particle swarm + P&O       uniform                        0.64         0.61      99.86        88.85
+P&O                        partial shading                 NaN         2.09      46.91        46.84
+Incremental conductance    partial shading                 NaN         2.09      46.91        46.82
+Particle swarm + P&O       partial shading                1.02         1.50      99.49        92.53
+Saved figure: figures/04_irradiance_steps.png
+Saved figure: figures/05_irradiance_ramp.png
+Saved figure: figures/06_temperature.png
+Saved figure: figures/07_shading.png
+
+--- 5. 24 random static shading patterns: final power / global maximum (%) ---
+P&O                        mean 85.5, worst 46.1, within 2 % of the maximum in 10 of 24
+Incremental conductance    mean 85.5, worst 46.1, within 2 % of the maximum in 10 of 24
+Particle swarm + P&O       mean 99.4, worst 96.7, within 2 % of the maximum in 23 of 24
+Saved figure: figures/08_random_patterns.png
+
+--- 6. P&O in Simulink, 2 s with an irradiance step ---
+Energy: this code 964.97 J, Simulink 964.96 J (difference 0.001 %)
+Saved figure: figures/09_simulink_check.png
