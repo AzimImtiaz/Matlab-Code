@@ -1,0 +1,92 @@
+LEVEL-3 PROJECT 12: SEMICONDUCTOR DEVICE LABORATORY
+
+--- 1. Material data at 300 K ---
+Material    Eg eV       ni cm^-3     gap um
+Ge          0.663      2.115e+13      1.869
+Si          1.125      9.887e+09      1.103
+GaAs        1.422      2.043e+06      0.872
+AlGaAs      1.796      2.194e+03      0.690
+  Nd = 1e15, T =  30 K: n = 3.524e+12 cm^-3, Ec - EF = 0.032 eV
+  Nd = 1e15, T = 100 K: n = 9.404e+14 cm^-3, Ec - EF = 0.075 eV
+  Nd = 1e15, T = 300 K: n = 9.996e+14 cm^-3, Ec - EF = 0.265 eV
+  Nd = 1e15, T = 600 K: n = 4.140e+15 cm^-3, Ec - EF = 0.511 eV
+  Nd = 1e15, T = 800 K: n = 1.148e+17 cm^-3, Ec - EF = 0.482 eV
+Saved figure: figures/01_carriers.png
+
+--- 2. Drift and diffusion in silicon at 300 K ---
+     N cm^-3    mu_n cm2/Vs    mu_p cm2/Vs    n-type ohm cm
+       1e+14           1339            461            46.62
+       1e+16           1258            447           0.4961
+       1e+18            245            140           0.0255
+       1e+20             90             55        0.0006951
+Diffusion length of electrons, N = 1e16, tau = 1 us: 57.0 um
+Saved figure: figures/02_transport.png
+
+--- 3. Junction Na = 1e17, Nd = 1e16 cm^-3 ---
+Vbi = 0.7744 V, Is = 6.045e-14 A (1 mm^2), breakdown 67 V
+    Bias       W um    C pF/mm^2       Emax kV/cm    Poisson kV/cm
+     0 V     0.3319        312.1            46.67            45.30
+    -5 V     0.9063        114.3           127.43           126.82
+Saved figure: figures/03_pn_junction.png
+
+--- 4. Diode current and temperature ---
+T = 275 K: Is = 7.127e-16 A, voltage at 1 mA 0.6625 V, current at -5 V -7.679e-11 A
+T = 300 K: Is = 6.045e-14 A, voltage at 1 mA 0.6079 V, current at -5 V -7.179e-10 A
+T = 350 K: Is = 6.973e-11 A, voltage at 1 mA 0.4965 V, current at -5 V -2.509e-08 A
+Temperature coefficient at 1 mA: -2.21 mV/K
+IR / IF       storage (numerical)        theory erfinv^2     charge control
+0.5                    0.4684 tau             0.4680 tau         1.0986 tau   fall time 0.698 tau
+1                      0.2278 tau             0.2275 tau         0.6931 tau   fall time 0.544 tau
+3                      0.0510 tau             0.0508 tau         0.2877 tau   fall time 0.288 tau
+Saved figure: figures/04_diode.png
+
+--- 5. npn transistor ---
+Emitter efficiency 0.99874, transport factor 0.99985, betaF = 710.0, betaR = 1.15, Early voltage 41.1 V, Is = 4.18e-16 A
+  VBE =  0.00 V, VBC = -5.00 V: IC = +7.794e-16 A, IB = -3.618e-16 A, cut-off
+  VBE =  0.65 V, VBC = -5.00 V: IC = +3.470e-05 A, IB = +4.887e-08 A, active
+  VBE =  0.70 V, VBC =  0.55 V: IC = +2.387e-04 A, IB = +9.662e-07 A, saturation
+  VBE = -5.00 V, VBC =  0.60 V: IC = -9.360e-06 A, IB = +4.345e-06 A, reverse active
+Saved figure: figures/05_bjt.png
+
+--- 6. n-channel MOSFET, Na = 1e17 cm^-3, tox = 10 nm, W/L = 10 ---
+phiF = 0.4170 V, VFB = -0.9792 V, gamma = 0.5276 V^0.5, Vth = 0.3366 V, with VSB = 2 V: 0.7429 V
+K = 1.7266e-03 A/V^2, slope factor 1.289, swing 76.7 mV/decade
+  VGS = 0.3 V, VDS = 1.0 V: ID = 0.0000e+00 A, cut-off
+  VGS = 2.0 V, VDS = 0.5 V: ID = 1.2507e-03 A, linear
+  VGS = 2.0 V, VDS = 3.0 V: ID = 2.7471e-03 A, saturation
+  VGS = 3.0 V, VDS = 3.0 V: ID = 7.0427e-03 A, saturation
+Drain current from 300 K to 400 K: factor 4.66 at VGS = 0.35 V, factor 0.69 at 3 V
+Saved figure: figures/06_mosfet.png
+
+--- 7. HBT and resonant tunnelling diode ---
+Al0.3Ga0.7As/GaAs: dEc = 0.330 eV, dEv = 0.044 eV (Anderson), Vbi = 1.755 V
+Transistor (silicon mobilities)       1/gamma - 1         beta
+homojunction, NB = 1e17                 1.573e-04       6264.4
+homojunction, NB = 1e19                 1.228e-01          8.1
+dEg = 0.1 eV, NB = 1e19                 2.566e-03        386.9
+dEg = 0.2 eV, NB = 1e19                 5.363e-05      13902.6
+RTD resonance at 88.59 meV, width 4.72 meV, transmission 1.0000; one barrier alone 8.29e-02
+T =  77 K: peak 1.150e+05 A/cm^2 at 0.140 V, valley 6.526e+03 A/cm^2 at 0.260 V, ratio 17.63
+T = 300 K: peak 1.523e+05 A/cm^2 at 0.128 V, valley 2.315e+04 A/cm^2 at 0.216 V, ratio 6.58
+Saved figure: figures/07_heterostructures.png
+
+--- 8. LED and photodiode ---
+GaAs, infrared   Eg = 1.424 eV: peak 862.8 nm, width 27.4 nm (46.4 meV)
+AlInGaP, red     Eg = 1.950 eV: peak 631.6 nm, width 14.8 nm (46.4 meV)
+InGaN, green     Eg = 2.350 eV: peak 524.7 nm, width 10.2 nm (46.4 meV)
+InGaN, blue      Eg = 2.700 eV: peak 457.0 nm, width 7.7 nm (46.4 meV)
+Photodiode W =   5 um: responsivity 0.343 A/W at 500 nm, 0.407 A/W at 850 nm
+Photodiode W =  20 um: responsivity 0.343 A/W at 500 nm, 0.539 A/W at 850 nm
+Photodiode W = 100 um: responsivity 0.343 A/W at 500 nm, 0.646 A/W at 850 nm
+Saved figure: figures/08_optoelectronics.png
+
+--- 9. Solar cell, 156 mm silicon ---
+Condition               Isc A    Voc V       FF   Pmax W efficiency
+1000 W/m^2, 25 degC      9.198   0.6307   0.7794    4.522    18.58 %
+ 500 W/m^2, 25 degC      4.599   0.6128   0.7993    2.253    18.52 %
+ 200 W/m^2, 25 degC      1.840   0.5890   0.8037    0.871    17.90 %
+1000 W/m^2, 50 degC      9.313   0.5764   0.7534    4.045    16.62 %
+1000 W/m^2, 75 degC      9.428   0.5214   0.7238    3.558    14.62 %
+Temperature coefficients: Voc -2.17 mV/K, power -0.42 %/K
+Shockley-Queisser limit (6000 K black body): 30.6 % at 1.32 eV; silicon 29.8 %, Voc 0.874 V
+Saved figure: figures/09_solar_cell.png
