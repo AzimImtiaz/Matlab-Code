@@ -1,0 +1,51 @@
+PROJECT 08: THREE-PHASE AC SYSTEM ANALYZER
+Supply: 400 V RMS line-to-line, 50 Hz, sequence abc
+
+--- 1. Phase and line voltages ---
+Va    230.9401 V at    0.000 deg
+Vb    230.9401 V at -120.000 deg
+Vc    230.9401 V at  120.000 deg
+Vab   400.0000 V at   30.000 deg
+Vbc   400.0000 V at  -90.000 deg
+Vca   400.0000 V at  150.000 deg
+|Vab|/|Va| = 1.732051 (sqrt(3) = 1.732051), Vab leads Va by 30.000 deg
+Saved figure: figures/01_waveforms.png
+
+--- 2. Balanced load, Z = 10 + j7.5 ohm per phase ---
+                                     Star          Delta
+Load phase voltage (V)           230.9401       400.0000
+Load phase current (A)            18.4752        32.0000
+Line current (A)                  18.4752        55.4256
+Active power P (W)             10240.0000     30720.0000
+Reactive power Q (var)          7680.0000     23040.0000
+Apparent power S (VA)          12800.0000     38400.0000
+Power factor                       0.8000         0.8000
+sqrt(3)*VL*IL*pf (W)           10240.0000     30720.0000
+Delta/star power ratio: 3.000000
+Star of Z/3 draws the same line current as delta of Z: difference 1.59e-14 A
+Saved figure: figures/02_balanced_phasors.png
+Saved figure: figures/03_star_vs_delta.png
+
+--- 3. Unbalanced star: Za = 10, Zb = 20, Zc = 10 + j10 ohm ---
+                                 With neutral       No neutral
+|Van| at load (V)                    230.9401         146.1007
+|Vbn| at load (V)                    230.9401         328.4774
+|Vcn| at load (V)                    230.9401         256.6756
+|Ia| (A)                              23.0940          14.6101
+|Ib| (A)                              11.5470          16.4239
+|Ic| (A)                              16.3299          18.1497
+Neutral current (A)                   22.3071           0.0000
+Star-point voltage (V)                 0.0000         108.2053
+Active power (W)                   10666.6667       10823.5294
+Two-wattmeter check without neutral: 3672.3989 + 7151.1306 = 10823.5294 W
+Saved figure: figures/04_unbalanced_phasors.png
+
+--- 4. Unbalanced delta with the same three impedances ---
+Phase currents: 40.0000, 20.0000, 28.2843 A
+Line currents:  42.5953, 52.9150, 47.8834 A (sum of phasors 0.0e+00 A)
+P from phases 32000.0000 W, two-wattmeter method 32000.0000 W
+
+--- 5. Instantaneous total power ---
+Balanced star:   10240.0000 to 10240.0000 W (P = 10240.0000 W)
+Unbalanced star: 9286.3015 to 12047.0319 W (P = 10666.6667 W)
+Saved figure: figures/05_instantaneous_power.png
